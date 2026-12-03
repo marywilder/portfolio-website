@@ -3,6 +3,7 @@ import { PROJECTS } from '../data/projects';
 import ProjectFilterBar from './ProjectFilterBar';
 import ProjectCard from './ProjectCard';
 import Lightbox from './Lightbox';
+import Home from './Home';
 
 function useIsTwoColumn() {
   const [isTwoColumn, setIsTwoColumn] = useState(() => window.innerWidth > 770);
@@ -46,10 +47,11 @@ export default function Portfolio() {
   const rightColumn = isTwoColumn ? projects.filter((_, i) => i % 2 === 1) : [];
 
   return (
-    <section className="portfolio-page">
-      <h1 className="portfolio-title">work</h1>
-
+    <>
+    <Home />
+    <section className="portfolio-page" id="work">
       <ProjectFilterBar
+        title={<h1 className="portfolio-title">my work</h1>}
         selectedTags={selectedTags}
         onToggleTag={toggleTag}
         sortOrder={sortOrder}
@@ -75,5 +77,6 @@ export default function Portfolio() {
         <Lightbox src={lightbox.src} alt={lightbox.alt} type={lightbox.type} onClose={closeLightbox} />
       )}
     </section>
+    </>
   );
 }

@@ -1,13 +1,75 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom';
 import { NavLink } from 'react-router-dom';
 import navIcon from '../assets/sun-mobile.svg';
 import "../App.css";
 import xIcon from '../assets/sun-nav-close.svg';
+import linkedinIcon from '../assets/linkedin-svgrepo-com.svg';
+import emailIcon from '../assets/email-svgrepo-com.svg';
+import { copyText, EMAIL_ADDRESS } from '../utils/copyText';
 
 
 function Navbar() {
   const navRef = useRef();
   const [isOpen, setIsOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
+  const [contactPos, setContactPos] = useState(null);
+  const [emailCopied, setEmailCopied] = useState(false);
+  const [cloudDismissed, setCloudDismissed] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 770px)').matches);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 770px)');
+    const onChange = (e) => setIsMobile(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  const copiedTimer = useRef(null);
+  const contactLinkRef = useRef(null);
+  const contactMenuRef = useRef(null);
+
+  const copyEmail = async (e) => {
+    e.preventDefault();
+    const ok = await copyText(EMAIL_ADDRESS);
+    if (!ok) { window.location.href = `mailto:${EMAIL_ADDRESS}`; return; }
+    setEmailCopied(true);
+    clearTimeout(copiedTimer.current);
+    copiedTimer.current = setTimeout(() => setEmailCopied(false), 1800);
+  };
+
+  useEffect(() => () => clearTimeout(copiedTimer.current), []);
+
+  const toggleContact = () => {
+    if (contactOpen) { setContactOpen(false); return; }
+    const rect = contactLinkRef.current.getBoundingClientRect();
+    setContactPos({ top: rect.bottom + 8, right: Math.max(8, window.innerWidth - rect.right) });
+    setEmailCopied(false);
+    setContactOpen(true);
+  };
+
+  useEffect(() => {
+    if (!contactOpen) return;
+    const close = () => setContactOpen(false);
+    const onClick = (e) => {
+      if (
+        contactMenuRef.current && !contactMenuRef.current.contains(e.target) &&
+        contactLinkRef.current && !contactLinkRef.current.contains(e.target)
+      ) close();
+    };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    document.addEventListener('mousedown', onClick);
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('scroll', close, true);
+    const startWidth = window.innerWidth;
+    const onResize = () => { if (window.innerWidth !== startWidth) close(); };
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.removeEventListener('mousedown', onClick);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', close, true);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [contactOpen]);
 
   const openNavbar = () => {
     navRef.current.classList.add("nav-expanded");
@@ -17,7 +79,28 @@ function Navbar() {
   const closeNavbar = () => {
     navRef.current.classList.remove("nav-expanded");
     setIsOpen(false);
+    setContactOpen(false);
   };
+
+  const contactMenu = (className, style) => (
+    <div ref={contactMenuRef} className={className} role="menu" style={style}>
+      <a className="contact-dropdown__link" role="menuitem" href="https://www.linkedin.com/in/mary-wilder-ab13b5285/" target="_blank" rel="noopener noreferrer">
+        <span className="contact-dropdown__icon contact-dropdown__icon--linkedin" style={{ '--icon': `url(${linkedinIcon})` }} aria-hidden="true" />
+        LinkedIn
+      </a>
+      <a
+        className="contact-dropdown__link"
+        role="menuitem"
+        href={`mailto:${EMAIL_ADDRESS}`}
+        onClick={copyEmail}
+        aria-label={emailCopied ? 'Email copied' : 'Copy email address'}
+      >
+        <span className="contact-dropdown__icon contact-dropdown__icon--email" style={{ '--icon': `url(${emailIcon})` }} aria-hidden="true" />
+        <span className="contact-dropdown__email">{isMobile ? 'Email' : EMAIL_ADDRESS}</span>
+        {emailCopied && <span className="copied-toast copied-toast--inline" role="status">copied!</span>}
+      </a>
+    </div>
+  );
 
   return (
     <div className="nav-component">
@@ -31,11 +114,27 @@ function Navbar() {
         </div>
 
         <div className="nav-links-mobile nav-bar-desktop">
-          <NavLink to='/' className="home-link" onClick={closeNavbar}>home</NavLink>
+          <NavLink to='/' className="projects-link" onClick={closeNavbar}>portfolio</NavLink>
           <NavLink to='/about' className="about-link" onClick={closeNavbar}>about me</NavLink>
-          <NavLink to='/productdesign' className="projects-link" onClick={closeNavbar}>portfolio</NavLink>
+          <div className="contact-item">
+            <a
+              href="#contact"
+              ref={contactLinkRef}
+              className={`about-link contact-link${cloudDismissed ? ' contact-link--dismissed' : ''}`}
+              role="button"
+              aria-haspopup="menu"
+              aria-expanded={contactOpen}
+              onClick={(e) => { e.preventDefault(); e.currentTarget.blur(); setCloudDismissed(true); toggleContact(); }}
+              onMouseLeave={() => setCloudDismissed(false)}
+            >
+              contact
+            </a>
+            {contactOpen && isMobile && contactMenu('contact-dropdown contact-dropdown--inline')}
+          </div>
         </div>
       </nav>
+
+      {contactOpen && contactPos && !isMobile && createPortal(contactMenu('contact-dropdown', { top: contactPos.top, right: contactPos.right }), document.body)}
     </div>
   )
 }

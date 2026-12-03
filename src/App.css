@@ -252,7 +252,8 @@ nav {
   justify-content: flex-start;
   flex: 1;
   padding: 2rem;
-  padding-top: 10rem;
+  padding-top: 4rem;
+  padding-bottom: 0;
   gap: 2rem;
 }
 
@@ -293,8 +294,10 @@ nav {
   display: flex;
   align-items: center;
   justify-content: center;
+  font-weight: 700;
   gap: .75rem;
-  font-size: 1.4rem;
+  margin-top: 1.5rem;
+  font-size: 1.3rem;
 }
 
 .location-icon {
@@ -305,11 +308,11 @@ nav {
 }
 
 .intro {
-  font-size: 1.6rem;
-  font-weight: 800;
-  padding: 2rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+  padding: 0 2rem;
   color: var(--black);
-  line-height: 2.8rem;
+  line-height: 1.75;
   animation: renderContent 500ms ease-in, loadPage 700ms ease-in-out 400ms;
 }
 
@@ -595,7 +598,7 @@ footer {
   background-position: top;
   background-repeat: no-repeat;
   font-weight: 600;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   color: white;
   letter-spacing: .2rem;
   position: sticky;
@@ -1514,7 +1517,7 @@ a.doodle-link {
     gap: 6rem;
     font-size: 3rem;
     font-weight: 700;
-    letter-spacing: .5rem;
+    letter-spacing: 0.071em /* same ratio as the "my work" title */;
     
     
   }
@@ -1589,12 +1592,17 @@ a.doodle-link {
   }
 
   .nav-expanded .about-link {
-    animation: 1s float-nav ease-in-out 0ms;
+    animation: 1.3s float-nav ease-in-out 0ms;
     opacity: 1;
   }
 
   .nav-expanded .projects-link {
-    animation: 1.3s float-nav ease-in-out 0ms;
+    animation: 1s float-nav ease-in-out 0ms;
+    opacity: 1;
+  }
+
+  .nav-expanded .contact-link {
+    animation: 1.6s float-nav ease-in-out 0ms;
     opacity: 1;
   }
 
@@ -1655,7 +1663,8 @@ a.doodle-link {
 
   .home {
     align-items:baseline;
-    gap: 3rem;
+    gap: 2rem;
+    padding-top: 10rem; /* clear the fixed collapsed-nav header (10rem tall) */
   }
 
   .recent-work {
@@ -1663,8 +1672,8 @@ a.doodle-link {
   }
 
   .intro {
-    line-height: 3rem;
-    font-size: 1.8rem;
+    line-height: 1.75;
+    font-size: 1.6rem;
   }
 
   .location-container {
@@ -1687,9 +1696,9 @@ a.doodle-link {
   .nav-bar-desktop {
     display: flex;
     justify-content: space-around;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     padding-top: 3rem;
-    letter-spacing: .5rem;
+    letter-spacing: 0.0833em /* same ratio as the "my work" title */;
 
     
     font-weight: 700;
@@ -1859,10 +1868,10 @@ a.doodle-link {
   }
   .nav-bar-desktop {
      display: flex;
-     font-size: 1.2rem;
+     font-size: 1.3rem;
      padding-top: .5rem;
      margin-top: .5rem;
-     letter-spacing: .25rem;
+     letter-spacing: 0.0833em /* same ratio as the "my work" title */;
      font-weight: 700;
   }
 
@@ -1912,43 +1921,19 @@ a.doodle-link {
 
 
 
-  .home {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 4rem;
-    padding: 2rem 6rem;
+  /* home intro stays a single centered column on desktop (same as mobile) */
+  .home-intro {
+    align-self: center;
+    max-width: 45rem;
   }
 
   .intro {
-    font-size: .9rem;
-    padding: 0;
-    padding-top: 5rem;
-    text-align: left;
+    font-size: 1rem;
+    line-height: 1.75;
   }
 
-  .name, .home-intro {
-    flex: 1;
-    text-align: center;
-  }
-
-  .title {
-    padding-top: 2rem;
-    padding-bottom: 2rem;
-    font-size: min(4rem, 9.5vw);
-    white-space: nowrap;
-  }
-  .title-span {
-    text-align: center;
-    align-items: center;
-    align-self: center;
-    align-content: center;
-    justify-content: center;
-  }
-  .location-container {
-    justify-content: center;
-    font-size: 1.2rem;
-    font-weight: 400;
+  .app .portfolio-page {
+    margin-top: .75rem; /* matches the Charlotte -> intro gap above */
   }
 
   .recent-work {
@@ -2247,9 +2232,10 @@ a.doodle-link {
   display: flex;
   flex-direction: column;
   margin: 4.5rem;
-  margin-top: 3.5rem;
+  margin-top: 2rem;
   position: relative;
   z-index: 0;
+  scroll-margin-top: 2rem;
 }
 
 .portfolio-title {
@@ -2258,15 +2244,64 @@ a.doodle-link {
   letter-spacing: .25rem;
   text-align: center;
   color: var(--black);
-  margin: 0 0 1.5rem;
+  margin: 0;
 }
 
 /* filter bar: funnel toggle + collapsible chip row + sort dropdown, all one row */
 .filter-bar-wrapper {
   display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  margin-bottom: 2.5rem;
+  flex-direction: column;
+}
+
+/* heading row: "my work" centered, funnel toggle aligned to the project grid's left edge */
+.portfolio-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.portfolio-heading__title {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.portfolio-heading__controls {
+  position: absolute;
+  /* Lines up with the first project card's left edge. Cards are 85% of a column (two columns,
+     2rem gap) plus 1.5rem padding + 1.5px border per side, centered, so the inset is:
+     (15% of column)/2 - padding - border  ->  3.75% of the row - 0.075rem - 1.5rem - 1.5px */
+  left: max(0px, calc(3.75% - 1.575rem - 1.5px));
+  top: 50%;
+  display: flex;
+  align-items: center;
+  /* centered on the title; small nudge because the title's glyphs sit below its line-box center */
+  transform: translateY(calc(-50% + 0.4rem));
+}
+
+/* sort button: only shown while filters are expanded, centered right below "my work" */
+.heading-sort {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  transition: max-height 380ms ease, opacity 300ms ease, visibility 0s linear 380ms;
+}
+
+.heading-sort--open {
+  max-height: 4rem;
+  opacity: 1;
+  pointer-events: auto;
+  overflow: visible;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.heading-sort .sort-dropdown {
+  margin-left: 0;
 }
 
 .filter-toggle {
@@ -2283,7 +2318,7 @@ a.doodle-link {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.25);
   border: 1.5px solid rgba(255, 255, 255, 0.45);
-  transition: background-color 250ms ease, border-color 250ms ease, transform 450ms cubic-bezier(0.34, 1.3, 0.64, 1);
+  transition: background-color 250ms ease, border-color 250ms ease, transform 300ms cubic-bezier(0.34, 1.3, 0.64, 1);
 }
 
 .filter-toggle--active {
@@ -2301,15 +2336,17 @@ a.doodle-link {
 }
 
 .filter-bar-collapsible {
-  flex: 1;
+  width: 100%;
   min-width: 0;
   max-height: 0;
   overflow: hidden;
-  transition: max-height 380ms ease;
+  transition: max-height 380ms ease, margin 380ms ease;
 }
 
 .filter-bar-collapsible--open {
   max-height: 24rem;
+  margin-top: -0.5rem;
+  margin-bottom: 2rem;
 }
 
 .filter-bar-collapsible__inner {
@@ -2317,6 +2354,7 @@ a.doodle-link {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
+  justify-content: center;
   gap: 0.6rem;
   min-width: 0;
 }
@@ -2325,9 +2363,10 @@ a.doodle-link {
   display: flex;
   flex: 1;
   flex-wrap: wrap;
-  gap: 0.3rem;
+  justify-content: center;
+  gap: 0.6rem;
   min-width: 0;
-  padding: 0.15rem;
+  padding: 0.3rem;
 }
 
 .filter-chip {
@@ -2339,7 +2378,7 @@ a.doodle-link {
   letter-spacing: .02rem;
   font-weight: 700;
   font-size: 0.75rem;
-  padding: 0.55rem 0.9rem;
+  padding: 0.7rem 1.2rem;
   border-radius: 2rem;
   color: var(--black);
   background: rgba(255, 255, 255, 0.25);
@@ -2386,8 +2425,8 @@ a.doodle-link {
   padding: 0.55rem 0.9rem;
   border-radius: 2rem;
   color: var(--black);
-  background: rgba(255, 255, 255, 0.25);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: none;
+  border: none;
   transition: color 250ms ease;
   white-space: nowrap;
 }
@@ -2422,6 +2461,22 @@ a.doodle-link {
   box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15);
   list-style: none;
   margin: 0;
+  /* drops down like the filter chips: height reveal + fade */
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-width: 0;
+  transition: max-height 380ms ease, opacity 300ms ease, padding 380ms ease, border-width 380ms ease;
+}
+
+.sort-dropdown__menu--open {
+  max-height: 12rem;
+  opacity: 1;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+  border-width: 1.5px;
 }
 
 .sort-dropdown__item {
@@ -2603,7 +2658,7 @@ a.doodle-link {
 
 .project-card__body p {
   font-size: 1rem;
-  line-height: 1.6rem;
+  line-height: 1.75;
   font-weight: 500;
 }
 
@@ -2635,7 +2690,7 @@ a.doodle-link {
 @media (min-width: 771px) {
   .project-card__body p {
     font-size: 0.7rem;
-    line-height: 1.3rem;
+    line-height: 1.75;
   }
 
   .project-card__links:not(.project-card__links--persist) {
@@ -2646,11 +2701,20 @@ a.doodle-link {
 @media (max-width: 770px) {
   .portfolio-page {
     margin: 1.5rem;
-    margin-top: 9rem;
+    margin-top: 2rem;
   }
 
   .portfolio-title {
     font-size: 3.52rem;
+  }
+
+  .filter-bar {
+    flex: 1 1 100%;
+  }
+
+  /* single column: the card is 85% of the full row, so its inset is 7.5% - padding - border */
+  .portfolio-heading__controls {
+    left: max(0px, calc(7.5% - 1.5rem - 1.5px));
   }
 
   .filter-chip,
@@ -2670,7 +2734,7 @@ a.doodle-link {
 
   .project-card__body p {
     font-size: 1.6rem;
-    line-height: 2.3rem;
+    line-height: 1.75;
   }
 
   .project-card__tag {
@@ -2681,7 +2745,12 @@ a.doodle-link {
     background-image: none;
     animation: none;
     padding: 0.4rem 0;
-    font-size: 1.3rem;
+    margin-left: 0; /* flush left with the card text */
+    font-size: 1.69rem; /* 30% bigger than 1.3rem */
+  }
+
+  .project-card button:not(.carousel__dot):not(.carousel__btn):not(.lightbox-close):hover {
+    font-size: 1.69rem; /* no shrinking on tap/hover now that the base size is bigger */
   }
 
   .tool-icon {
@@ -2744,3 +2813,276 @@ a.doodle-link {
 }
 
 
+
+
+/* contact dropdown (opened from the nav), styled like the project cards */
+.contact-dropdown {
+  position: fixed;
+  z-index: 1000;
+  max-width: calc(100vw - 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.1rem 1.5rem;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 1.5rem;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transform-origin: top right;
+  animation: contact-drop 260ms cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.contact-dropdown__link {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem; /* same as the "Visual Design · UX · Web" subtitle */
+  white-space: nowrap;
+  color: var(--black);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.contact-dropdown__link:hover,
+.contact-dropdown__link:focus-visible {
+  color: var(--dark-pink);
+}
+
+.contact-dropdown__icon {
+  flex-shrink: 0;
+  width: 1.2rem; /* same size as the location pin */
+  height: 1.2rem;
+  background-color: var(--dark-blue);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.contact-dropdown__icon--email {
+  background-color: var(--dark-pink);
+}
+
+/* same treatment as the footer's linkedin icon so the color matches exactly */
+.contact-dropdown__icon--linkedin {
+  background-color: transparent;
+  -webkit-mask: none;
+  mask: none;
+  background-image: var(--icon);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  filter: invert(41%) sepia(83%) saturate(289%) hue-rotate(191deg) brightness(86%) contrast(97%);
+}
+
+@keyframes contact-drop {
+  from { opacity: 0; transform: translateY(-0.5rem) scaleY(0.85); }
+  to { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+/* desktop: home intro + "my work" heading font sizes at 75% */
+@media (min-width: 1024px) {
+  .home .title {
+    font-size: 3.75rem;
+  }
+
+  .home .title-span {
+    font-size: 0.975rem;
+  }
+
+  .home .location-container {
+    font-size: 0.975rem;
+  }
+
+  .home .intro {
+    font-size: 0.75rem;
+  }
+
+  .portfolio-title {
+    font-size: 2.25rem;
+  }
+}
+
+/* contact dropdown text follows the home subtitle size at each breakpoint */
+@media (min-width: 1024px) {
+  .contact-dropdown__link {
+    font-size: 0.975rem;
+  }
+}
+
+@media (max-width: 770px) {
+  .contact-dropdown__link {
+    font-size: 1.6rem; /* same as the project tile text */
+  }
+
+  /* mobile keeps the larger icons (not matched to the location pin) */
+  .contact-dropdown__icon {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+/* "copied!" confirmation for the email links */
+.copied-toast {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05rem;
+  white-space: nowrap;
+  color: var(--dark-pink);
+  animation: copied-pop 250ms ease-out;
+}
+
+.copied-toast--inline {
+  margin-left: 0.25rem;
+}
+
+.copied-toast--above {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.3rem 0.8rem;
+  border-radius: 2rem;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0.25rem 0.75rem rgba(39, 32, 25, 0.2);
+  animation: copied-pop-above 250ms ease-out;
+}
+
+.emailcontainer {
+  position: relative;
+}
+
+@keyframes copied-pop {
+  from { opacity: 0; transform: translateY(0.25rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes copied-pop-above {
+  from { opacity: 0; transform: translateX(-50%) translateY(0.4rem); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* contact item wrapper: invisible on desktop, a column with the inline menu on mobile */
+.contact-item {
+  display: contents;
+}
+
+@media (max-width: 770px) {
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* inside the slide-out menu: no card, left aligned directly under "contact" */
+  .contact-dropdown--inline {
+    position: static;
+    max-width: none;
+    padding: 0;
+    gap: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform-origin: top left;
+  }
+
+  .contact-item {
+    align-self: stretch;
+    min-width: 0;
+  }
+
+  .contact-dropdown--inline {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 1rem;
+    letter-spacing: 0.07rem; /* don't inherit the menu's wide spacing */
+  }
+
+  .nav-links-mobile .contact-dropdown--inline a {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 0.5rem 1rem;
+  }
+
+  .contact-dropdown--inline .contact-dropdown__email {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+
+  .contact-dropdown--inline .copied-toast {
+    flex-basis: 100%;
+    margin-left: 2.8rem;
+    text-align: left;
+  }
+}
+
+/* "copied!" confirmations: black, italic, slanting in */
+.copied-toast {
+  color: var(--black);
+  font-style: italic;
+  animation: copied-slant 450ms cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.copied-toast--above {
+  animation: copied-slant-above 450ms cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+@keyframes copied-slant {
+  from { opacity: 0; transform: translateX(-0.6rem) skewX(-28deg); }
+  60% { opacity: 1; transform: translateX(0.1rem) skewX(8deg); }
+  to { opacity: 1; transform: translateX(0) skewX(0); }
+}
+
+@keyframes copied-slant-above {
+  from { opacity: 0; transform: translateX(-50%) translateY(0.4rem) skewX(-28deg); }
+  60% { opacity: 1; transform: translateX(-50%) translateY(-0.05rem) skewX(8deg); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) skewX(0); }
+}
+
+/* "contact": the hover cloud is a fading layer (not a background-image) so it can melt away after a click */
+.about-link.contact-link {
+  position: relative;
+  isolation: isolate;
+}
+
+.about-link.contact-link,
+.about-link.contact-link:hover,
+.about-link.contact-link:focus {
+  background-image: none;
+}
+
+.about-link.contact-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(./assets/cloud1.svg) center / contain no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.8s ease; /* slow fade out */
+}
+
+.about-link.contact-link:hover::before,
+.about-link.contact-link:focus::before {
+  opacity: 1;
+  transition: opacity 250ms ease; /* quick fade in */
+}
+
+/* after clicking: cloud slowly disappears even while the pointer is still on the link */
+.about-link.contact-link.contact-link--dismissed::before {
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+
+/* temporarily hidden: location pin + "Charlotte, NC" (delete this rule to bring it back) */
+.home .location-container {
+  display: none;
+}

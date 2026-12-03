@@ -1,5 +1,4 @@
 import React from 'react'
-import { NavLink } from 'react-router-dom';
 import location from '../assets/location.svg';
 
 function Home() {
@@ -17,21 +16,18 @@ function Home() {
             </span>
           ))}
         </div>
-        <div className="title-span">Digital Designer · UX · Development</div>
-        <div className="location-container">
-          <img src={location} className="location-icon" alt="location pin"/>
-          Charlotte, NC
+        <div className="name-details">
+          <div className="title-span">Visual Design · UX · Web</div>
+          <div className="location-container">
+            <img src={location} className="location-icon" alt="location pin"/>
+            Charlotte, NC
+          </div>
         </div>
-        
       </div>
       <div className="home-intro">
         <section className="intro">
-          I design and build digital experiences, bringing together UX, visual design, and front-end development to turn ideas into something real.
+          I enjoy the process of turning creative thinking into something tangible, from visual identities and digital experiences to building and shipping working products.
         </section>
-        <div className="recent-work-wrapper">
-          <NavLink to='/productdesign' className="recent-work">see my recent work!</NavLink>
-          <div className="wavy-line"></div>
-        </div>
       </div>
     </div>
   )

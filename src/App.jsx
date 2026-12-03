@@ -1,8 +1,9 @@
 
 import {Route, Routes,  } from 'react-router-dom'
-import Home from './components/Home'
 
 import './App.css'
+import { useEffect, useRef, useState } from 'react'
+import { copyText, EMAIL_ADDRESS } from './utils/copyText'
 import About from './components/About'
 import Navbar from './components/Navbar'
 import Portfolio from './components/Portfolio'
@@ -13,6 +14,18 @@ import cloud4 from './assets/cloud4.svg';
 import sun from './assets/sun.svg';
 
 function App() {
+  const [footerCopied, setFooterCopied] = useState(false);
+  const footerTimer = useRef(null);
+  useEffect(() => () => clearTimeout(footerTimer.current), []);
+
+  const copyFooterEmail = async (e) => {
+    e.preventDefault();
+    const ok = await copyText(EMAIL_ADDRESS);
+    if (!ok) { window.location.href = `mailto:${EMAIL_ADDRESS}`; return; }
+    setFooterCopied(true);
+    clearTimeout(footerTimer.current);
+    footerTimer.current = setTimeout(() => setFooterCopied(false), 1800);
+  };
 
   
   return (
@@ -34,20 +47,27 @@ function App() {
 
 
 <Routes>
-    <Route path="/portfolio-website/"element={<Home />} />
+    <Route path="/portfolio-website/" element={<Portfolio />} />
     <Route path='about' element={<About />} />
     <Route path='projects' element={<Portfolio/>} />
     <Route path='illustration' element={<Portfolio />} />
     <Route path='productdesign' element={<Portfolio />}/>
     <Route path='webdev' element={<Portfolio/>}/>
-    <Route path="/" element={<Home />} />
+    <Route path="/" element={<Portfolio />} />
 
 </Routes>
 
   <footer>
     <a className="linkedincontainer" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/mary-wilder-ab13b5285/"><div className="linkedin"></div> </a>
-    <a className="emailcontainer" href="mailto:marywilder717@gmail.com">
-  <div className="email"></div></a>
+    <a
+      className="emailcontainer"
+      href={`mailto:${EMAIL_ADDRESS}`}
+      onClick={copyFooterEmail}
+      aria-label={footerCopied ? 'Email copied' : 'Copy email address'}
+    >
+      <div className="email"></div>
+      {footerCopied && <span className="copied-toast copied-toast--above" role="status">copied!</span>}
+    </a>
   let's work together!
    </footer>
 
