@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import navIcon from '../assets/sun-mobile.svg';
 import "../App.css";
 import xIcon from '../assets/sun-nav-close.svg';
@@ -10,6 +10,7 @@ import { copyText, EMAIL_ADDRESS } from '../utils/copyText';
 
 
 function Navbar() {
+  const { pathname } = useLocation();
   const navRef = useRef();
   const [isOpen, setIsOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
@@ -82,6 +83,15 @@ function Navbar() {
     setContactOpen(false);
   };
 
+  // Already on the portfolio page: glide down to "my work" instead of doing nothing.
+  const onPortfolioClick = (e) => {
+    closeNavbar();
+    if (pathname !== '/') return;
+    e.preventDefault();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('work')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  };
+
   const contactMenu = (className, style) => (
     <div ref={contactMenuRef} className={className} role="menu" style={style}>
       <a className="contact-dropdown__link" role="menuitem" href="https://www.linkedin.com/in/mary-wilder-ab13b5285/" target="_blank" rel="noopener noreferrer">
@@ -114,7 +124,7 @@ function Navbar() {
         </div>
 
         <div className="nav-links-mobile nav-bar-desktop">
-          <NavLink to='/' className="projects-link" onClick={closeNavbar}>portfolio</NavLink>
+          <NavLink to='/' className="projects-link" onClick={onPortfolioClick}>portfolio</NavLink>
           <NavLink to='/about' className="about-link" onClick={closeNavbar}>about me</NavLink>
           <div className="contact-item">
             <a

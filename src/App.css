@@ -285,9 +285,15 @@ nav {
 
 .title-span {
   font-family: 'Quicksand', sans-serif;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 1.3rem;
   letter-spacing: .2rem;
+}
+
+.title-span__role {
+  font-weight: 700;
+  /* Quicksand tops out at 700, so a thin stroke pushes it bolder */
+  -webkit-text-stroke: .03em currentColor;
 }
 
 .location-container {
@@ -313,7 +319,6 @@ nav {
   padding: 0 2rem;
   color: var(--black);
   line-height: 1.75;
-  animation: renderContent 500ms ease-in, loadPage 700ms ease-in-out 400ms;
 }
 
 .recent-work {
@@ -662,7 +667,7 @@ footer a:hover {
   width:7rem;
   position: absolute;
   left: 0;
-  animation: cloudfloat 30s linear infinite;
+  animation: cloudfloat 42s linear infinite;
   z-index: -1;
 }
 
@@ -671,7 +676,7 @@ footer a:hover {
   position: absolute;
   right: 0;
   top: 30rem;
-  animation: cloudfloat2 60s linear infinite;
+  animation: cloudfloat2 84s linear infinite;
   z-index: -1;
   border: none;
 }
@@ -681,7 +686,7 @@ footer a:hover {
   position: absolute;
   right: 0;
   top: 50vh;
-  animation: cloudfloat2 60s linear infinite;
+  animation: cloudfloat2 84s linear infinite;
   z-index: -1;
   border: none;
 }
@@ -691,7 +696,7 @@ footer a:hover {
   position: absolute;
   left: 0;
   top: 70vh;
-  animation: cloudfloat 60s linear infinite;
+  animation: cloudfloat 84s linear infinite;
   z-index: -1;
   border: none;
 }
@@ -1746,7 +1751,6 @@ a.doodle-link {
   background-size: contain;
   background-repeat: no-repeat;
   
-  color: var(--dark-green);
 
 }
 
@@ -2184,7 +2188,7 @@ a.doodle-link {
     width:7rem;
     position: absolute;
     left: 0;
-    animation: cloudfloat 30s linear infinite;
+    animation: cloudfloat 42s linear infinite;
     z-index: -1;
   }
   
@@ -2193,7 +2197,7 @@ a.doodle-link {
     position: absolute;
     right: 0;
     top: 30rem;
-    animation: cloudfloat2 60s linear infinite;
+    animation: cloudfloat2 84s linear infinite;
     z-index: -1;
     border: none;
   }
@@ -2203,7 +2207,7 @@ a.doodle-link {
     position: absolute;
     right: 0;
     top: 15rem;
-    animation: cloudfloat2 60s linear infinite;
+    animation: cloudfloat2 84s linear infinite;
     z-index: -1;
     border: none;
   }
@@ -2213,7 +2217,7 @@ a.doodle-link {
     position: absolute;
     left: 0;
     top: 20rem;
-    animation: cloudfloat 60s linear infinite;
+    animation: cloudfloat 84s linear infinite;
     z-index: -1;
     border: none;
   }
@@ -2523,7 +2527,7 @@ a.doodle-link {
   flex-direction: column;
   width: 85%;
   margin: 0 auto 3rem;
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.35);
   border: 1.5px solid rgba(255, 255, 255, 0.45);
   border-radius: 1.5rem;
   padding: 1.5rem;
@@ -3085,4 +3089,154 @@ a.doodle-link {
 /* temporarily hidden: location pin + "Charlotte, NC" (delete this rule to bring it back) */
 .home .location-container {
   display: none;
+}
+
+
+/*/////////////////SCROLL REVEAL\\\\\\\\\\\\\\\\\\\\*/
+/* Uses the individual `translate` property so it doesn't fight hover `transform`s. */
+.reveal {
+  opacity: 0;
+  translate: 0 2.5rem;
+  transition: opacity 1000ms ease, translate 1000ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.reveal[data-revealed] {
+  opacity: 1;
+  translate: none;
+}
+
+/* keep the cards' hover effects alongside the reveal transition */
+.project-card.reveal {
+  transition:
+    opacity 1000ms ease,
+    translate 1000ms cubic-bezier(.22, .61, .36, 1),
+    transform 280ms ease,
+    box-shadow 280ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+
+/*/////////////////CLOUD START POSITIONS\\\\\\\\\\\\\\\\\\\\*/
+/* Negative delays start two clouds partway through their drift so the left pair and the
+   right pair don't begin stacked at the screen edges. Kept last so the mobile rules above
+   (which reset `animation`) don't override them. */
+.cloud1 { animation-delay: -16.8s; } /* top-left: starts ~40% of the way across */
+.cloud3 { animation-delay: -42s; } /* top-right: starts ~half way toward the center */
+
+
+/*/////////////////PINNED FOOTER (portfolio page)\\\\\\\\\\*/
+/* The footer stays fixed at the bottom, *behind* the projects, so cards scroll over the
+   grass. It is always showing, cropped, until the end of the page. */
+.app--pinned-footer {
+  padding-bottom: 12rem; /* lets the last project clear the footer */
+}
+
+.footer-grass,
+.footer-front {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100vw;
+  box-sizing: border-box;
+  transition: transform 900ms cubic-bezier(.22, .61, .36, 1);
+  pointer-events: none;
+}
+
+/* grass: behind the projects. Cropped from the bottom (only the top of the grass shows,
+   still flush with the screen bottom) until you reach the end of the page, where it grows
+   to its full height. The image lives on a full-height ::before so cropping hides part of it
+   instead of rescaling it. */
+.footer-grass {
+  z-index: 0;
+  height: 9.5rem;
+  overflow: hidden;
+  transition: transform 900ms cubic-bezier(.22, .61, .36, 1), height 900ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.footer-grass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20rem;
+  background-image: url(./assets/footerimage.svg);
+  background-size: cover;
+  background-position: top;
+  background-repeat: no-repeat;
+}
+
+.app--footer-end .footer-grass {
+  height: 20rem;
+}
+
+/* links + text: over the grass, revealed only at the bottom of the page */
+.footer-front {
+  z-index: 6;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 2rem;
+  padding: 0 3rem 2rem 3rem;
+  font-family: "Cherry Bomb One", serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: white;
+  letter-spacing: .2rem;
+  text-shadow: 0 1px 4px #005A00, 0 0 10px #005A00; /* stays readable if a card passes behind */
+  transform: none;
+  opacity: 0; /* hidden until you reach the very bottom of the page */
+  transition: opacity 700ms ease;
+}
+
+.footer-front a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.3rem;
+  text-shadow: none;
+}
+
+.footer-front a:hover {
+  color: var(--off-white);
+}
+
+@media (max-width: 770px) {
+  .footer-front,
+  .footer-front a {
+    font-size: 1.5rem;
+  }
+}
+
+.app--footer-end .footer-front {
+  opacity: 1;
+}
+
+.app--footer-end .footer-front a {
+  pointer-events: auto;
+}
+
+/* Projects sit above the footer. Their wrappers are click-through so the footer's links
+   stay clickable in the gaps between cards. */
+.app--pinned-footer .portfolio-page {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.app--pinned-footer .portfolio-page > :not(.project-grid),
+.app--pinned-footer .project-card {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-grass,
+  .footer-front {
+    transition: none;
+  }
 }

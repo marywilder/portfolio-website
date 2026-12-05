@@ -1,6 +1,7 @@
 import React from 'react';
 import Carousel from './Carousel';
 import { TAG_COLORS, ToolIcons } from '../data/projects';
+import useReveal from '../utils/useReveal';
 
 function ProjectMedia({ media, onOpenLightbox }) {
   if (!media) return null;
@@ -55,6 +56,7 @@ function ProjectMedia({ media, onOpenLightbox }) {
 }
 
 export default function ProjectCard({ project, onOpenLightbox }) {
+  const revealRef = useReveal();
   const isCarousel = project.media?.type === 'carousel';
   const singleLink = project.links && project.links.length === 1 ? project.links[0] : null;
   const isClickable = !isCarousel && (project.minimal || singleLink);
@@ -67,10 +69,11 @@ export default function ProjectCard({ project, onOpenLightbox }) {
     }
   };
 
-  const cardClassName = `project-card${isCarousel ? ' project-card--carousel' : ''}${isClickable ? ' project-card--clickable' : ''}`;
+  const cardClassName = `project-card reveal${isCarousel ? ' project-card--carousel' : ''}${isClickable ? ' project-card--clickable' : ''}`;
 
   return (
     <article
+      ref={revealRef}
       className={cardClassName}
       onClick={isClickable ? handleCardClick : undefined}
       role={isClickable ? 'button' : undefined}

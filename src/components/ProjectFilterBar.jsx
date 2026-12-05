@@ -2,13 +2,15 @@ import React, { useState } from 'react';
 import { TAGS, TAG_COLORS } from '../data/projects';
 import SortDropdown from './SortDropdown';
 import filterFunnel from '../assets/filter-funnel.svg';
+import useReveal from '../utils/useReveal';
 
 export default function ProjectFilterBar({ title, selectedTags, onToggleTag, sortOrder, onSortChange }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const revealRef = useReveal();
 
   return (
-    <div className="filter-bar-wrapper">
+    <div className="filter-bar-wrapper reveal" ref={revealRef}>
       <div className="portfolio-heading">
         <div className="portfolio-heading__title">
           <div className="portfolio-heading__controls">
