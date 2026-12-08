@@ -5,7 +5,7 @@ import navIcon from '../assets/sun-mobile.svg';
 import "../App.css";
 import xIcon from '../assets/sun-nav-close.svg';
 import linkedinIcon from '../assets/linkedin-svgrepo-com.svg';
-import emailIcon from '../assets/email-svgrepo-com.svg';
+import emailIcon from '../assets/copy-and-paste.svg';
 import { copyText, EMAIL_ADDRESS } from '../utils/copyText';
 
 
@@ -95,8 +95,8 @@ function Navbar() {
   const contactMenu = (className, style) => (
     <div ref={contactMenuRef} className={className} role="menu" style={style}>
       <a className="contact-dropdown__link" role="menuitem" href="https://www.linkedin.com/in/mary-wilder-ab13b5285/" target="_blank" rel="noopener noreferrer">
-        <span className="contact-dropdown__icon contact-dropdown__icon--linkedin" style={{ '--icon': `url(${linkedinIcon})` }} aria-hidden="true" />
         LinkedIn
+        <span className="contact-dropdown__icon contact-dropdown__icon--linkedin" style={{ '--icon': `url(${linkedinIcon})` }} aria-hidden="true" />
       </a>
       <a
         className="contact-dropdown__link"
@@ -105,8 +105,8 @@ function Navbar() {
         onClick={copyEmail}
         aria-label={emailCopied ? 'Email copied' : 'Copy email address'}
       >
-        <span className="contact-dropdown__icon contact-dropdown__icon--email" style={{ '--icon': `url(${emailIcon})` }} aria-hidden="true" />
         <span className="contact-dropdown__email">{isMobile ? 'Email' : EMAIL_ADDRESS}</span>
+        <span className="contact-dropdown__icon contact-dropdown__icon--email" style={{ '--icon': `url(${emailIcon})` }} aria-hidden="true" />
         {emailCopied && <span className="copied-toast copied-toast--inline" role="status">copied!</span>}
       </a>
     </div>

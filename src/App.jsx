@@ -11,7 +11,6 @@ import cloud1 from './assets/cloud1.svg';
 import cloud2 from './assets/cloud2.svg';
 import cloud3 from './assets/cloud3.svg';
 import cloud4 from './assets/cloud4.svg';
-import sun from './assets/sun.svg';
 
 function App() {
   const [footerCopied, setFooterCopied] = useState(false);
@@ -92,7 +91,6 @@ function App() {
       <div className="yellow-gradient"></div>
       <div className="blue-gradient-2"></div>
     
-<img src={sun} className="sun-desktop" alt="" aria-hidden="true" />
 <img src={cloud1} className="cloud1" alt="" aria-hidden="true" draggable="false"/>
 <img src={cloud2} className="cloud2" alt="" aria-hidden="true" draggable="false"/>
 <img src={cloud3} className="cloud3" alt="" aria-hidden="true" draggable="false"/>

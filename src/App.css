@@ -217,17 +217,6 @@ nav {
   display: none;
 }
 
-.sun-desktop {
-  display: none;
-  transition: transform 600ms ease-in-out;
-  z-index: -4;
-}
-
-.sun-desktop:hover {
-  transition: transform 600ms ease-in-out;
-  transform: rotate(360deg);
-}
-
 .home, .about-page, .project-page, .illustration-page {
   display: flex;
   justify-content: center;
@@ -291,9 +280,18 @@ nav {
 }
 
 .title-span__role {
+  display: block;
+  font-size: 1.3em;
   font-weight: 700;
   /* Quicksand tops out at 700, so a thin stroke pushes it bolder */
   -webkit-text-stroke: .03em currentColor;
+}
+
+.title-span__skills {
+  display: block;
+  font-weight: 700;
+  font-size: .75em;
+  margin-top: .9em;
 }
 
 .location-container {
@@ -667,7 +665,7 @@ footer a:hover {
   width:7rem;
   position: absolute;
   left: 0;
-  animation: cloudfloat 42s linear infinite;
+  animation: cloudfloat 168s linear infinite;
   z-index: -1;
 }
 
@@ -676,7 +674,7 @@ footer a:hover {
   position: absolute;
   right: 0;
   top: 30rem;
-  animation: cloudfloat2 84s linear infinite;
+  animation: cloudfloat2 168s linear infinite;
   z-index: -1;
   border: none;
 }
@@ -686,7 +684,7 @@ footer a:hover {
   position: absolute;
   right: 0;
   top: 50vh;
-  animation: cloudfloat2 84s linear infinite;
+  animation: cloudfloat2 168s linear infinite;
   z-index: -1;
   border: none;
 }
@@ -696,7 +694,7 @@ footer a:hover {
   position: absolute;
   left: 0;
   top: 70vh;
-  animation: cloudfloat 84s linear infinite;
+  animation: cloudfloat 168s linear infinite;
   z-index: -1;
   border: none;
 }
@@ -1816,19 +1814,6 @@ a.doodle-link {
     flex: 0 0 52.5%;
   }
 
-  .sun-desktop {
-    display: block;
-    position: fixed;
-    top: 8.5rem;
-    right: 5.5rem;
-    width: 5rem;
-    height: 5rem;
-    border: none;
-    border-radius: 0;
-    
-    cursor: pointer;
-  }
-
   .design-page {
     margin-top: 8.5rem;
   }
@@ -2188,7 +2173,7 @@ a.doodle-link {
     width:7rem;
     position: absolute;
     left: 0;
-    animation: cloudfloat 42s linear infinite;
+    animation: cloudfloat 168s linear infinite;
     z-index: -1;
   }
   
@@ -2197,7 +2182,7 @@ a.doodle-link {
     position: absolute;
     right: 0;
     top: 30rem;
-    animation: cloudfloat2 84s linear infinite;
+    animation: cloudfloat2 168s linear infinite;
     z-index: -1;
     border: none;
   }
@@ -2207,7 +2192,7 @@ a.doodle-link {
     position: absolute;
     right: 0;
     top: 15rem;
-    animation: cloudfloat2 84s linear infinite;
+    animation: cloudfloat2 168s linear infinite;
     z-index: -1;
     border: none;
   }
@@ -2217,7 +2202,7 @@ a.doodle-link {
     position: absolute;
     left: 0;
     top: 20rem;
-    animation: cloudfloat 84s linear infinite;
+    animation: cloudfloat 168s linear infinite;
     z-index: -1;
     border: none;
   }
@@ -2864,8 +2849,15 @@ a.doodle-link {
   mask: var(--icon) center / contain no-repeat;
 }
 
+/* the copy icon is already two-tone pink, so show it as-is instead of as a tinted mask */
 .contact-dropdown__icon--email {
-  background-color: var(--dark-pink);
+  background-color: transparent;
+  -webkit-mask: none;
+  mask: none;
+  background-image: var(--icon);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
 }
 
 /* same treatment as the footer's linkedin icon so the color matches exactly */
@@ -3127,8 +3119,8 @@ a.doodle-link {
 /* Negative delays start two clouds partway through their drift so the left pair and the
    right pair don't begin stacked at the screen edges. Kept last so the mobile rules above
    (which reset `animation`) don't override them. */
-.cloud1 { animation-delay: -16.8s; } /* top-left: starts ~40% of the way across */
-.cloud3 { animation-delay: -42s; } /* top-right: starts ~half way toward the center */
+.cloud1 { animation-delay: -67.2s; } /* top-left: starts ~40% of the way across */
+.cloud3 { animation-delay: -84s; } /* top-right: starts ~half way toward the center */
 
 
 /*/////////////////PINNED FOOTER (portfolio page)\\\\\\\\\\*/
@@ -3239,4 +3231,295 @@ a.doodle-link {
   .footer-front {
     transition: none;
   }
+}
+
+
+/*/////////////////HOME HERO LAYOUT\\\\\\\\\\*/
+/* mobile: art hidden for now, text unchanged */
+.home__art {
+  display: none;
+}
+
+.home__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-width: 0;
+}
+
+/* tablet + desktop: text stays centered; the sun floats at the top-left, anchored to the
+   top of the name block. */
+@media (min-width: 771px) {
+  .home {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+
+  .home__text {
+    position: relative;
+  }
+
+  .name {
+    position: relative;
+  }
+
+  .home__art {
+    display: block;
+    position: absolute;
+    inset: 0;
+    bottom: -2rem; /* reach down across the gap to the top of the intro paragraph */
+    pointer-events: none;
+    text-align: left;
+  }
+
+  .home__art picture {
+    display: contents;
+  }
+
+  .home__sun {
+    position: absolute;
+    top: 0;
+    left: min(13rem, 19vw); /* nudged in toward the text */
+    width: min(5.75rem, 9vw);
+    height: auto;
+  }
+}
+
+/* desktop: the sun stays put on screen while you scroll, until the intro paragraph rises to
+   touch it; then it scrolls away with the page. `position: sticky` needs no scrolling
+   ancestor between it and the page, so those ancestors clip horizontal overflow instead of
+   using `hidden` (which would turn them into scroll containers and break sticky). */
+@media (min-width: 1024px) {
+  body,
+  .app,
+  .home {
+    overflow-x: clip;
+  }
+
+  .home__sun {
+    display: block;
+    position: sticky;
+    top: 7rem; /* = where it starts: nav space (4rem) + hero padding (4rem) - 1rem lift */
+    left: auto;
+    margin-top: -1rem;
+    margin-left: min(13rem, 19vw);
+  }
+}
+
+/* "Product Designer" in the hero uses the same blue as the name */
+.home .title-span__role {
+  color: var(--dark-blue);
+}
+
+
+/*/////////////////WORK TABS\\\\\\\\\\*/
+/* colored folder tabs sitting on top of a frosted container */
+.work-folder {
+  --folder-color: var(--dark-blue);
+  margin: 0 3% 2rem;
+  padding-top: 2.5rem; /* breathing room between the intro and the tabs */
+}
+
+.work-folder--work, .work-tab--work { --folder-color: #5f9440; }
+.work-folder--web, .work-tab--web { --folder-color: var(--dark-pink); }
+.work-folder--art, .work-tab--art { --folder-color: #f57c24; }
+
+.work-tabs {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: .35rem;
+  padding: 0 1.5rem;
+}
+
+.work-tab {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .05rem;
+  color: var(--black);
+  background: rgba(255, 255, 255, 0.35);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-bottom: none;
+  border-radius: 1.2rem 1.2rem 0 0;
+  padding: .55rem 1.4rem;
+  cursor: pointer;
+  transform-origin: bottom;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: padding 280ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, color 200ms ease;
+}
+
+/* hovering a resting tab makes it grow taller */
+.work-tab:hover {
+  padding-top: .8rem;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.work-tab--active,
+.work-tab--active:hover {
+  font-family: "Cherry Bomb One", serif;
+  font-weight: 400;
+  letter-spacing: .12rem;
+  color: white;
+  background: var(--folder-color);
+  border-color: var(--folder-color);
+  padding-top: .85rem;
+  padding-bottom: .7rem;
+  animation: tab-boing 550ms ease;
+}
+
+.work-tab:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 2px;
+}
+
+/* same frosted fill and white outline as the project cards inside it */
+.work-panel {
+  background: rgba(255, 255, 255, 0.35);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 2rem;
+  padding: 2rem 1rem 0;
+}
+
+@keyframes tab-boing {
+  0%   { transform: scaleY(.85); }
+  45%  { transform: scaleY(1.15); }
+  70%  { transform: scaleY(.95); }
+  100% { transform: scaleY(1); }
+}
+
+/* below desktop: four equal tabs that wrap their text, so they still read as one tab row */
+@media (max-width: 1023px) {
+  .work-tabs {
+    align-items: stretch;
+    gap: .25rem;
+    padding: 0 1rem;
+  }
+
+  .work-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: normal;
+    padding: .6rem .2rem;
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+
+  .work-tab:hover,
+  .work-tab--active,
+  .work-tab--active:hover {
+    padding: .6rem .2rem;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 770px) {
+  .work-folder {
+    margin: 0 .8rem 2rem;
+  }
+
+  .work-tabs {
+    padding: 0 .8rem;
+  }
+
+  .work-tab {
+    font-size: 1.2rem;
+    border-radius: 1.6rem 1.6rem 0 0;
+  }
+
+  .work-panel {
+    padding: 1.5rem 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-tab {
+    transition: none;
+  }
+
+  .work-tab--active {
+    animation: none;
+  }
+}
+
+/*/////////////////PROJECT DIVIDERS\\\\\\\\\\*/
+/* inside the tab container, projects have no boxes of their own: just short thin lines */
+.work-panel .project-grid {
+  --divider: white;
+  --grid-gap: 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+  align-items: stretch;
+  padding: 0 1rem var(--grid-gap);
+}
+
+.work-panel .project-card {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
+.work-panel .project-card:not(.project-card--carousel):hover {
+  box-shadow: none;
+}
+
+/* horizontal line, centered in the gap above every project after the first row */
+.work-panel .project-card + .project-card::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--grid-gap) / -2);
+  left: 15%;
+  width: 70%;
+  border-top: 1.5px solid var(--divider);
+}
+
+@media (min-width: 771px) {
+  .work-panel .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* top row has no line above it */
+  .work-panel .project-card:nth-child(2)::before {
+    display: none;
+  }
+
+  /* vertical line between two projects sharing a row */
+  .work-panel .project-card:nth-child(odd):not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 15%;
+    right: calc(var(--grid-gap) / -2);
+    height: 70%;
+    border-left: 1.5px solid var(--divider);
+  }
+}
+
+/* jumping to "my work" from the nav should land below the fixed nav bar, not under it */
+@media (min-width: 771px) {
+  #work {
+    scroll-margin-top: 7.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  #work {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+/*/////////////////ABOUT PAGE FOOTER\\\\\\\\\\*/
+/* full-height footer that sits after the content (not stuck to the screen), so the two
+   never overlap */
+.app:not(.app--pinned-footer) footer {
+  position: relative;
+}
+
+.app:not(.app--pinned-footer) .about-page {
+  padding-bottom: 1.5rem;
 }

@@ -125,9 +125,19 @@ export const bssCarouselImages = bssImages;
 export const parkCarouselImages = parkImages;
 export const drawingCarouselImages = drawingImages;
 
+// Tabs on the work page, in display order. Each project's `section` picks one of these ids,
+// or a list of ids to show it under more than one tab.
+export const SECTIONS = [
+  { id: 'case-studies', title: 'Case Studies' },
+  { id: 'work', title: 'Work Experience' },
+  { id: 'web', title: 'Creative Web' },
+  { id: 'art', title: 'Art' },
+];
+
 export const PROJECTS = [
   {
     id: 'extravaganza',
+    section: ['work', 'web'],
     order: 1,
     title: 'Extravaganza Events',
     tags: ['Development', 'UX', 'Branding', 'Animation'],
@@ -140,6 +150,7 @@ export const PROJECTS = [
   },
   {
     id: 'tbd',
+    section: 'case-studies',
     order: 2,
     title: 'TBD Product Comparison App',
     tags: ['UX', 'Development', 'Case Study', 'Branding'],
@@ -152,6 +163,7 @@ export const PROJECTS = [
   },
   {
     id: 'brooks',
+    section: 'work',
     order: 3,
     title: 'Brooks Safety Solutions',
     subtitle: 'Digital Designer',
@@ -164,6 +176,7 @@ export const PROJECTS = [
   },
   {
     id: 'starbucks',
+    section: 'case-studies',
     order: 4,
     title: 'Starbucks: New Feature Set',
     tags: ['UX', 'Development', 'Case Study'],
@@ -176,6 +189,7 @@ export const PROJECTS = [
   },
   {
     id: 'letterboxd',
+    section: 'case-studies',
     order: 5,
     title: 'Letterboxd: New Feature Set',
     tags: ['UX', 'Case Study', 'Animation'],
@@ -188,6 +202,7 @@ export const PROJECTS = [
   },
   {
     id: 'lenny',
+    section: 'art',
     order: 6,
     title: 'Lenny',
     tags: ['Animation', 'Just for Fun', 'Illustration'],
@@ -197,6 +212,7 @@ export const PROJECTS = [
   },
   {
     id: 'apple-orchard-animation',
+    section: 'art',
     order: 7,
     title: 'Apple Orchard',
     tags: ['Animation', 'Just for Fun', 'Illustration'],
@@ -206,6 +222,7 @@ export const PROJECTS = [
   },
   {
     id: 'paper-skyscraper',
+    section: 'work',
     order: 8,
     title: 'Paper Skyscraper',
     subtitle: 'E-commerce and Marketing Manager',
@@ -224,6 +241,7 @@ export const PROJECTS = [
   },
   {
     id: 'space-tourism',
+    section: 'web',
     order: 9,
     title: 'Space Tourism Website',
     tags: ['Development'],
@@ -236,6 +254,7 @@ export const PROJECTS = [
   },
   {
     id: 'tic-tac-toe',
+    section: 'web',
     order: 10,
     title: 'Tic Tac Toe',
     tags: ['Development'],
@@ -248,6 +267,7 @@ export const PROJECTS = [
   },
   {
     id: 'todo-list',
+    section: 'web',
     order: 11,
     title: 'To-Do List App',
     tags: ['Development', 'Illustration'],
@@ -260,6 +280,7 @@ export const PROJECTS = [
   },
   {
     id: 'weather-app',
+    section: 'web',
     order: 12,
     title: 'Weather Website',
     tags: ['Development'],
@@ -272,6 +293,7 @@ export const PROJECTS = [
   },
   {
     id: 'doodle-jump',
+    section: 'web',
     order: 13,
     title: 'Doodle Jump Clone (with added features)',
     tags: ['Development'],
@@ -287,6 +309,7 @@ export const PROJECTS = [
   },
   {
     id: 'national-parks',
+    section: 'art',
     order: 14,
     title: 'National Parks Illustration Collection',
     tags: ['Illustration', 'Graphic Design'],
@@ -299,6 +322,7 @@ export const PROJECTS = [
   },
   {
     id: 'digital-illustrations',
+    section: 'art',
     order: 15,
     title: 'Illustrations',
     tags: ['Illustration'],
@@ -308,6 +332,7 @@ export const PROJECTS = [
   },
   {
     id: 'portfolio-site',
+    section: 'web',
     order: 16,
     title: 'Portfolio Website',
     hidden: true,

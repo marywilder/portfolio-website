@@ -1,76 +1,75 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { PROJECTS } from '../data/projects';
-import ProjectFilterBar from './ProjectFilterBar';
+import React, { useState } from 'react';
+import { PROJECTS, SECTIONS } from '../data/projects';
 import ProjectCard from './ProjectCard';
 import Lightbox from './Lightbox';
 import Home from './Home';
 
-function useIsTwoColumn() {
-  const [isTwoColumn, setIsTwoColumn] = useState(() => window.innerWidth > 770);
-
-  useEffect(() => {
-    const onResize = () => setIsTwoColumn(window.innerWidth > 770);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-
-  return isTwoColumn;
+// One flat grid (two across on wider screens, set in CSS) so projects line up in rows
+// and the divider lines between them fall in the right places.
+function ProjectGrid({ projects, onOpenLightbox }) {
+  return (
+    <div className="project-grid">
+      {projects.map(project => (
+        <ProjectCard key={project.id} project={project} onOpenLightbox={onOpenLightbox} />
+      ))}
+    </div>
+  );
 }
 
 export default function Portfolio() {
-  const [selectedTags, setSelectedTags] = useState([]);
-  const [sortOrder, setSortOrder] = useState('newest');
   const [lightbox, setLightbox] = useState(null);
-  const isTwoColumn = useIsTwoColumn();
+  const [activeId, setActiveId] = useState(SECTIONS[0].id);
 
-  const toggleTag = (tag) => {
-    setSelectedTags(prev =>
-      prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]
-    );
+  // Left/right arrows move between tabs, the expected keyboard behavior for a tab list.
+  const onTabKeyDown = (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const i = SECTIONS.findIndex(section => section.id === activeId);
+    const next = SECTIONS[(i + step + SECTIONS.length) % SECTIONS.length];
+    setActiveId(next.id);
+    document.getElementById(`tab-${next.id}`)?.focus();
   };
 
   const openLightbox = (src, alt, type = 'video') => setLightbox({ src, alt, type });
   const closeLightbox = () => setLightbox(null);
 
-  const projects = useMemo(() => {
-    const visible = PROJECTS.filter(p => !p.hidden);
-    const filtered = selectedTags.length
-      ? visible.filter(p => p.tags.some(t => selectedTags.includes(t)))
-      : visible;
-
-    return [...filtered].sort((a, b) =>
-      sortOrder === 'newest' ? a.order - b.order : b.order - a.order
-    );
-  }, [selectedTags, sortOrder]);
-
-  const leftColumn = isTwoColumn ? projects.filter((_, i) => i % 2 === 0) : projects;
-  const rightColumn = isTwoColumn ? projects.filter((_, i) => i % 2 === 1) : [];
+  const visible = PROJECTS.filter(p => !p.hidden).sort((a, b) => a.order - b.order);
 
   return (
     <>
     <Home />
     <section className="portfolio-page" id="work">
-      <ProjectFilterBar
-        title={<h1 className="portfolio-title">my work</h1>}
-        selectedTags={selectedTags}
-        onToggleTag={toggleTag}
-        sortOrder={sortOrder}
-        onSortChange={setSortOrder}
-      />
+      <div className={`work-folder work-folder--${activeId}`}>
+      <div className="work-tabs" role="tablist" aria-label="Types of work" onKeyDown={onTabKeyDown}>
+        {SECTIONS.map(section => {
+          const active = section.id === activeId;
+          return (
+            <button
+              key={section.id}
+              id={`tab-${section.id}`}
+              type="button"
+              role="tab"
+              className={`work-tab work-tab--${section.id}${active ? ' work-tab--active' : ''}`}
+              aria-selected={active}
+              aria-controls="work-panel"
+              tabIndex={active ? 0 : -1}
+              onClick={() => setActiveId(section.id)}
+            >
+              {section.title}
+            </button>
+          );
+        })}
+      </div>
 
-      <div className="project-grid">
-        <div className="project-grid__column">
-          {leftColumn.map(project => (
-            <ProjectCard key={project.id} project={project} onOpenLightbox={openLightbox} />
-          ))}
-        </div>
-        {isTwoColumn && (
-          <div className="project-grid__column">
-            {rightColumn.map(project => (
-              <ProjectCard key={project.id} project={project} onOpenLightbox={openLightbox} />
-            ))}
-          </div>
-        )}
+      <div id="work-panel" className="work-panel" role="tabpanel" aria-labelledby={`tab-${activeId}`}>
+        {/* keyed by tab so each switch gets a fresh grid (and the cards fade in again) */}
+        <ProjectGrid
+          key={activeId}
+          projects={visible.filter(p => [].concat(p.section).includes(activeId))}
+          onOpenLightbox={openLightbox}
+        />
+      </div>
       </div>
 
       {lightbox && (

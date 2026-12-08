@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import hello from '../assets/profile_pic.png';
 import caretIcon from '../assets/^.svg';
+import resume from '../assets/Mary-Wilder-Product-Designer-Resume-Website.pdf';
 
 export default function About() {
   const [eduOpen, setEduOpen] = useState(false);
@@ -84,7 +85,7 @@ export default function About() {
           </div>
         </div>
         <a
-          href="https://docs.google.com/document/d/10OHxTkpYHKbpynRaW5ShkBiY3waKh6tDhuqj9qIR1KY/edit?usp=sharing"
+          href={resume}
           target="_blank"
           rel="noopener noreferrer"
           className="resume-link"
