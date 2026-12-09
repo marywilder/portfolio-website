@@ -1,11 +1,23 @@
 import React, { useState } from 'react'
 import hello from '../assets/profile_pic.png';
 import caretIcon from '../assets/^.svg';
+import HobbyCarousel from './HobbyCarousel';
+import belkLogo from '../assets/belk-logo.svg';
+import extravaganzaLogo from '../assets/extravaganza-logo.svg';
+import brooksLogo from '../assets/brooks-logo.svg';
+import paperSkyscraperLogo from '../assets/paper-skyscraper-logo.svg';
 import resume from '../assets/Mary-Wilder-Product-Designer-Resume-Website.pdf';
+
+const JOBS = [
+  { logo: belkLogo, width: 5, role: 'Contract Graphic/UX Designer', company: 'Belk', dates: 'Sept 2026 – Nov 2026 (3-Month Contract)' },
+  { logo: extravaganzaLogo, width: 5.5, role: 'Contract Web Designer', company: 'Extravaganza Events & Props', dates: 'July 2026 – August 2026 (2-Month Contract)' },
+  { logo: brooksLogo, width: 4, role: 'Contract Graphic/UX Designer', company: 'Brooks Safety Solutions', dates: 'May 2025 – May 2026' },
+  { logo: paperSkyscraperLogo, width: 6.5, role: 'E-commerce and Marketing Manager', company: 'Paper Skyscraper', dates: 'Sep 2023 – Nov 2024' },
+]
 
 export default function About() {
   const [eduOpen, setEduOpen] = useState(false);
-  const [skillsOpen, setSkillsOpen] = useState(false);
+  const [expOpen, setExpOpen] = useState(true);
   const caretStyle = { '--caret-icon': `url(${caretIcon})` };
 
   return (
@@ -54,36 +66,6 @@ export default function About() {
             </div>
           </div>
         </div>
-        <div className={`about-skills accordion${skillsOpen ? ' open' : ''}`}>
-          <button
-            type="button"
-            className="accordion-toggle"
-            aria-expanded={skillsOpen}
-            onClick={() => setSkillsOpen(!skillsOpen)}
-          >
-            <h2>Skills</h2>
-            <span className="accordion-arrow" style={caretStyle} aria-hidden="true"></span>
-          </button>
-          <div className="accordion-panel">
-            <div className="accordion-panel-inner">
-          <p >
-            <ul>
-              <li><b>UX Research & Usability Testing:</b> Designing and conducting user interviews/usability testing, and analyzing data to uncover actionable insights.
-              </li>
-              <li><b>Wireframing & Prototyping:</b> From quick sketches to detailed, interactive prototypes, I use the level of fidelity that makes sense for the problem and the stage of the project.</li>
-              <li><b>Design Systems:</b> Creating flexible, cohesive systems that make products easier to design and maintain. I’m well-versed working with Figma components, variables, auto-layout, styles, and more.</li>
-
-              <li><b>Interaction Design:</b> Mapping out intuitive user flows, microinteractions, and delightful animations to enhance usability and increase engagement.</li>
-              <li><b>Front-End Development:</b> Building responsive experiences with HTML, CSS, and JavaScript, with an understanding of accessibility, SEO, and the realities of implementation.</li>
-              <li><b>AI-Assisted Development:</b> Experimenting with tools like Claude Code to turn ideas into working prototypes, troubleshoot problems, and iterate quickly. I like using AI as a tool for learning, building, and exploring what's possible.</li>
-              <li><b>Creative Problem-Solving:</b> Tackling complex challenges by balancing user needs, business objectives, and technical constraints.</li>
-              <li><b>Collaboration & Communication:</b>  I’ve worked across design, marketing, ecommerce, development, and UX, collaborating with both internal teams and external stakeholders to turn ideas into something real.</li>
-              <li><b>Continuous Learning:</b> I’m always experimenting with new tools, techniques, and ideas. I like learning by making things, and I’m not afraid to ask questions, try something different, or change direction when something isn’t working.</li>
-            </ul>
-</p>
-            </div>
-          </div>
-        </div>
         <a
           href={resume}
           target="_blank"
@@ -98,9 +80,36 @@ export default function About() {
 
         </div>
 
-        <p className="about-outro">
-  Outside of the digital world, you can usually find me rollerblading, trying a new craft, or hanging out with my cat, Lenny.
-</p>
+        <div className={`about-experience accordion${expOpen ? ' open' : ''}`}>
+          <button
+            type="button"
+            className="accordion-toggle"
+            aria-expanded={expOpen}
+            onClick={() => setExpOpen(!expOpen)}
+          >
+            <h2>Experience</h2>
+            <span className="accordion-arrow" style={caretStyle} aria-hidden="true"></span>
+          </button>
+          <div className="accordion-panel">
+            <div className="accordion-panel-inner">
+              <ul className="experience-list">
+                {JOBS.map((job) => (
+                  <li className="experience-item" key={job.company + job.dates}>
+                    <img className="experience-logo" style={{ '--logo-w': job.width }} src={job.logo} alt={`${job.company} logo`} />
+                    <div className="experience-role">
+                      <h3>{job.role}</h3>
+                      <p>{job.company}</p>
+                    </div>
+                    <span className="experience-dates">{job.dates}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h2 className="hobby-heading">My favorite things off the clock:</h2>
+        <HobbyCarousel />
 
     </section>
   )

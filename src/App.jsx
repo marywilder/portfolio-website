@@ -66,7 +66,7 @@ function App() {
         <div className="email"></div>
         {footerCopied && <span className="copied-toast copied-toast--above" role="status">copied!</span>}
       </a>
-      let's work together!
+      let's connect!
     </>
   );
 

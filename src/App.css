@@ -449,7 +449,7 @@ nav {
   margin: 0;
 }
 
-.about-skills {
+.about-experience {
   border-radius: 1.5rem;
   align-self: stretch;
   line-height: 2.2rem;
@@ -495,7 +495,7 @@ nav {
     margin-top: 0;
   }
 
-  .accordions-row .about-skills {
+  .accordions-row .about-experience {
     order: 3;
     flex-basis: 100%;
   }
@@ -559,7 +559,7 @@ nav {
   min-height: 0;
 }
 
-.about-skills:hover {
+.about-experience:hover {
   
   transition: all 100ms ease-in;
 
@@ -2022,13 +2022,13 @@ a.doodle-link {
   padding-left: 0;
 }
 
-  .about-skills {
+  .about-experience {
     margin-left: 0;
     align-self: stretch;
     font-size: .8rem;
   }
 
-  .about-skills p {
+  .about-experience p {
     font-size: .8rem;
     line-height: 1.6rem;
   }
@@ -3522,4 +3522,179 @@ a.doodle-link {
 
 .app:not(.app--pinned-footer) .about-page {
   padding-bottom: 1.5rem;
+}
+
+
+/*/////////////////HOBBY CAROUSEL (about page)\\\\\\\\\\*/
+/* headline above the row; same font as the Education / Skills headings, and lined up with the
+   paragraph below the row (which has the same 2rem side padding) */
+.about-page .hobby-heading {
+  /* on wider screens the page lays its items out in a wrapping row, so claim a whole row */
+  flex: 0 0 100%;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 2.5rem 0 0;
+  padding: 0 2rem;
+  font-size: 1.2rem;
+  text-align: left;
+  letter-spacing: .1rem;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+@media (max-width: 770px) {
+  .about-page .hobby-heading {
+    font-size: 1.7rem;
+  }
+}
+
+/* one looping row you can grab and drag; it fades out at both edges */
+.hobby-carousel {
+  overflow-x: scroll;
+  overflow-y: hidden;
+  margin: 1rem 0 0;
+  cursor: grab;
+  touch-action: pan-x pan-y; /* swipe to scroll on touch screens */
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.hobby-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.hobby-carousel--dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.hobby-carousel:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: -3px;
+}
+
+/* `.about-page div:nth-of-type(n)` gives the page's divs a load-in animation; switch that off
+   inside the carousel (the more specific selector wins) */
+.about-page .hobby-carousel,
+.about-page .hobby-carousel div {
+  animation: none;
+}
+
+.hobby-carousel__track {
+  display: flex;
+  width: max-content;
+}
+
+.hobby-carousel__set {
+  display: flex;
+  gap: 1.5rem;
+  padding-right: 1.5rem; /* same as the gap, so the seam between copies is even */
+}
+
+.hobby-slide {
+  position: relative;
+  flex: 0 0 auto;
+  width: 8.8rem;
+  aspect-ratio: 720 / 740;
+  margin: 0;
+}
+
+/* the 586px circle sits in the lower part of the box, leaving room for the arced caption */
+.hobby-slide__img {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 81.4%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.hobby-slide__text {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hobby-slide__text text {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  fill: var(--black);
+}
+
+/* experience list */
+.about-experience .accordion-panel-inner { padding-top: 0.25rem; }
+.experience-list { list-style: none; margin: 0; padding: 0; font-family: 'Quicksand', sans-serif; }
+.experience-item {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr auto;
+  align-items: center;
+  column-gap: 1.5rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+}
+.experience-item:last-child { border-bottom: none; }
+.experience-logo { width: 100%; height: 3.25rem; object-fit: contain; object-position: left center; }
+.experience-role h3 { margin: 0; font-family: 'Quicksand', sans-serif; font-weight: 600; font-size: 1rem; line-height: 1.4rem; }
+.experience-role p { margin: 0; font-size: 0.9rem; line-height: 1.4rem; }
+.experience-dates { font-family: 'Quicksand', sans-serif; font-weight: 500; color: var(--dark-blue); font-size: 0.85rem; line-height: 1.3rem; text-align: right; }
+@media (max-width: 770px) {
+  .experience-item { grid-template-columns: 4.5rem 1fr; row-gap: 0.15rem; column-gap: 1rem; }
+  .experience-logo { height: 2.5rem; grid-row: span 2; }
+  .experience-dates { grid-column: 2; text-align: left; }
+}
+
+/* full-width, left-aligned section under the intro (overrides the page-wide span/h2 rules) */
+.about-page .about-experience {
+  flex: 0 0 100%;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 2.5rem 0 0;
+  padding: 0 2rem;
+  align-self: stretch;
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.4rem;
+}
+.about-page .about-experience h2 { font-size: 1.2rem; letter-spacing: .1rem; }
+.about-page .experience-item { grid-template-columns: 5rem 1fr auto; padding: 0.6rem 0; }
+.about-page .experience-logo { height: 2.5rem; }
+.about-page .experience-role h3 { font-size: 0.95rem; line-height: 1.3rem; letter-spacing: 0; }
+.about-page .experience-role p { font-size: 0.85rem; line-height: 1.3rem; }
+.about-page .experience-dates {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2rem;
+  color: var(--dark-blue);
+}
+@media (max-width: 770px) {
+  .about-page .about-experience h2 { font-size: 1.7rem; }
+  .about-page .experience-item { grid-template-columns: 4rem 1fr; }
+  .about-page .experience-logo { height: 2rem; }
+}
+
+/* logos: each sized by its own width so none get cropped; the column fits the widest */
+.about-page .experience-item { grid-template-columns: 6.5rem 1fr auto; }
+.about-page .experience-logo {
+  width: calc(var(--logo-w) * 1rem);
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+@media (max-width: 770px) {
+  .about-page .experience-item { grid-template-columns: 5.5rem 1fr; }
+  .about-page .experience-logo { width: calc(var(--logo-w) * 0.8rem); height: auto; }
+}
+
+/* transparent logos: the global `div img` rounding would clip their edges */
+.about-page .experience-logo {
+  border-radius: 0;
+  overflow: visible;
 }
