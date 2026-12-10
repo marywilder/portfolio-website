@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PROJECTS, SECTIONS } from '../data/projects';
 import ProjectCard from './ProjectCard';
+import ArtGallery from './ArtGallery';
 import Lightbox from './Lightbox';
 import Home from './Home';
 
@@ -64,11 +65,19 @@ export default function Portfolio() {
 
       <div id="work-panel" className="work-panel" role="tabpanel" aria-labelledby={`tab-${activeId}`}>
         {/* keyed by tab so each switch gets a fresh grid (and the cards fade in again) */}
-        <ProjectGrid
-          key={activeId}
-          projects={visible.filter(p => [].concat(p.section).includes(activeId))}
-          onOpenLightbox={openLightbox}
-        />
+        {activeId === 'art' ? (
+          <ArtGallery
+            key={activeId}
+            projects={visible.filter(p => [].concat(p.section).includes('art'))}
+            onOpenLightbox={openLightbox}
+          />
+        ) : (
+          <ProjectGrid
+            key={activeId}
+            projects={visible.filter(p => [].concat(p.section).includes(activeId))}
+            onOpenLightbox={openLightbox}
+          />
+        )}
       </div>
       </div>
 

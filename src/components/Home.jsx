@@ -2,6 +2,7 @@ import React from 'react'
 import location from '../assets/location.svg';
 import useReveal from '../utils/useReveal';
 import sunAnimated from '../assets/sun-animated.gif';
+import mastersCloud from '../assets/masterscloud.png';
 import sunStill from '../assets/sun-still.png';
 
 function Home() {
@@ -29,6 +30,9 @@ function Home() {
               {char === ' ' ? ' ' : char}
             </span>
           ))}
+          <span className="title-cloud">
+            <img className="title-cloud__img" src={mastersCloud} alt="Master's in UX Design" draggable="false" />
+          </span>
         </div>
         <div className="name-details reveal" ref={detailsRef}>
           <div className="title-span">

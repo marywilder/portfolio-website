@@ -16,13 +16,11 @@ function App() {
   const [footerCopied, setFooterCopied] = useState(false);
   const footerTimer = useRef(null);
   const { pathname } = useLocation();
-  const onPortfolio = pathname !== '/about';
   const [footerEnd, setFooterEnd] = useState(false);
 
   // On the portfolio page a cropped strip of grass is always pinned to the bottom of the
   // screen (behind the projects); at the very end of the page it grows to the full footer.
   useEffect(() => {
-    if (!onPortfolio) return undefined;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -41,7 +39,7 @@ function App() {
       resizeObserver.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [onPortfolio]);
+  }, [pathname]);
   useEffect(() => () => clearTimeout(footerTimer.current), []);
 
   const copyFooterEmail = async (e) => {
@@ -55,7 +53,7 @@ function App() {
 
   
   const footerLinks = (
-    <>
+    <div className="footer-row">
       <a className="linkedincontainer" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/mary-wilder-ab13b5285/"><div className="linkedin"></div> </a>
       <a
         className="emailcontainer"
@@ -67,22 +65,20 @@ function App() {
         {footerCopied && <span className="copied-toast copied-toast--above" role="status">copied!</span>}
       </a>
       let's connect!
-    </>
+    </div>
   );
 
   // Portfolio page: the grass is a fixed layer behind the projects, while the links and text
   // live in a separate fixed layer in front of them so they're never covered by a card.
-  const footerContent = onPortfolio ? (
+  const footerContent = (
     <>
       <div className="footer-grass" aria-hidden="true"></div>
       <div className="footer-front" role="contentinfo">{footerLinks}</div>
     </>
-  ) : (
-    <footer>{footerLinks}</footer>
   );
 
   return (
-  <div className={`app${onPortfolio ? ' app--pinned-footer' : ''}${onPortfolio && footerEnd ? ' app--footer-end' : ''}`}>
+  <div className={`app app--pinned-footer${footerEnd ? ' app--footer-end' : ''}`}>
     <Navbar />
    <div className="pink-gradient"></div>
       <div className="blue-gradient"></div>

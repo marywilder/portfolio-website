@@ -45,7 +45,6 @@ import yosemite from '../assets/yosemite_.jpg';
 import joshuatree from '../assets/joshuatree_.jpg';
 import smokies from '../assets/smokymountains_.jpg';
 
-import appleorchard from '../assets/appleorchard_.jpg';
 import wolf from '../assets/wolf.jpg';
 import treeandcat from '../assets/treeandcat_.jpg';
 import strawberries from '../assets/strawberriesinsky_.jpg';
@@ -105,20 +104,19 @@ const bssImages = [
 ];
 
 const parkImages = [
-  { src: mountrainier, alt: 'illustrated poster of mount rainier national park' },
-  { src: grandcanyon, alt: 'illustrated poster of grand canyon national park' },
-  { src: yosemite, alt: 'illustrated poster of yosemite national park' },
-  { src: joshuatree, alt: 'illustrated poster of joshua tree national park' },
-  { src: smokies, alt: 'illustrated poster of great smokey mountains national park' },
+  { src: mountrainier, ratio: 364 / 544, alt: 'illustrated poster of mount rainier national park' },
+  { src: grandcanyon, ratio: 364 / 544, alt: 'illustrated poster of grand canyon national park' },
+  { src: yosemite, ratio: 364 / 544, alt: 'illustrated poster of yosemite national park' },
+  { src: joshuatree, ratio: 364 / 544, alt: 'illustrated poster of joshua tree national park' },
+  { src: smokies, ratio: 364 / 544, alt: 'illustrated poster of great smokey mountains national park' },
 ];
 
 const drawingImages = [
-  { src: appleorchard, alt: 'a drawing of a colorful apple orchard with a bluebird, cat, duck, and person picking apples' },
-  { src: wolf, alt: 'a drawing of a black wolf sitting on rocks playing a ukulele' },
-  { src: treeandcat, alt: 'a drawing of a cat reading a book between two large sequoia trees' },
-  { src: strawberries, alt: 'an illustration of strawberries floating in the clouds with whimsical objects' },
-  { src: owls, alt: 'an illustrated poster of different kinds of owls' },
-  { src: birdwithbanjo, alt: 'a bluebird playing the banjo on a tree branch overlooking a forest' },
+  { src: wolf, ratio: 1249 / 1570, alt: 'a drawing of a black wolf sitting on rocks playing a ukulele' },
+  { src: treeandcat, ratio: 1249 / 1570, alt: 'a drawing of a cat reading a book between two large sequoia trees' },
+  { src: strawberries, ratio: 1, alt: 'an illustration of strawberries floating in the clouds with whimsical objects' },
+  { src: owls, ratio: 1249 / 1570, alt: 'an illustrated poster of different kinds of owls' },
+  { src: birdwithbanjo, ratio: 1249 / 1570, alt: 'a bluebird playing the banjo on a tree branch overlooking a forest' },
 ];
 
 export const bssCarouselImages = bssImages;
@@ -128,10 +126,10 @@ export const drawingCarouselImages = drawingImages;
 // Tabs on the work page, in display order. Each project's `section` picks one of these ids,
 // or a list of ids to show it under more than one tab.
 export const SECTIONS = [
-  { id: 'case-studies', title: 'Case Studies' },
-  { id: 'work', title: 'Work Experience' },
+  { id: 'case-studies', title: 'UX Design' },
   { id: 'web', title: 'Creative Web' },
   { id: 'art', title: 'Art' },
+  { id: 'work', title: 'Work Experience' },
 ];
 
 export const PROJECTS = [
@@ -207,7 +205,7 @@ export const PROJECTS = [
     title: 'Lenny',
     tags: ['Animation', 'Just for Fun', 'Illustration'],
     minimal: true,
-    media: { type: 'video', src: lennyVideo, alt: 'Lenny the cat animation' },
+    media: { type: 'video', ratio: 2160 / 3840, src: lennyVideo, alt: 'Lenny the cat animation' },
     tools: ['dreams'],
   },
   {
@@ -217,7 +215,7 @@ export const PROJECTS = [
     title: 'Apple Orchard',
     tags: ['Animation', 'Just for Fun', 'Illustration'],
     minimal: true,
-    media: { type: 'video', src: appleOrchardAnimation, alt: 'apple orchard animation' },
+    media: { type: 'video', ratio: 3840 / 2160, src: appleOrchardAnimation, alt: 'apple orchard animation' },
     tools: ['dreams'],
   },
   {
@@ -345,3 +343,14 @@ export const PROJECTS = [
 ];
 
 export { ToolIcons };
+
+
+// Art tab gallery: the order the pieces appear in, and how many go in each row. Every piece keeps
+// its own proportions (see `ratio`), and rows are grouped so each one fills the width evenly.
+export const ART_ORDER = [
+  lennyVideo, appleOrchardAnimation,
+  wolf, mountrainier, treeandcat, grandcanyon,
+  strawberries, yosemite, owls,
+  joshuatree, birdwithbanjo, smokies,
+];
+export const ART_ROWS = [2, 4, 3, 3];

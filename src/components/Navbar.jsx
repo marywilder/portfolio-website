@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom';
 import { NavLink, useLocation } from 'react-router-dom';
+import logo from '../assets/mw.svg';
 import navIcon from '../assets/sun-mobile.svg';
 import "../App.css";
 import xIcon from '../assets/sun-nav-close.svg';
-import linkedinIcon from '../assets/linkedin-svgrepo-com.svg';
+import linkedinIcon from '../assets/linkedin.png';
 import emailIcon from '../assets/copy-and-paste.svg';
 import { copyText, EMAIL_ADDRESS } from '../utils/copyText';
 
@@ -92,6 +93,15 @@ function Navbar() {
     document.getElementById('work')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   };
 
+  // The logo goes home; if you're already there, it glides back to the top.
+  const onLogoClick = (e) => {
+    closeNavbar();
+    if (pathname !== '/') return;
+    e.preventDefault();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+
   const contactMenu = (className, style) => (
     <div ref={contactMenuRef} className={className} role="menu" style={style}>
       <a className="contact-dropdown__link" role="menuitem" href="https://www.linkedin.com/in/mary-wilder-ab13b5285/" target="_blank" rel="noopener noreferrer">
@@ -115,6 +125,10 @@ function Navbar() {
   return (
     <div className="nav-component">
       {isOpen && <div className="nav-overlay" onClick={closeNavbar} />}
+
+      <NavLink to="/" className="nav-logo" aria-label="Mary Wilder, home" onClick={onLogoClick}>
+        <span className="nav-logo__mark" style={{ '--logo': `url(${logo})` }} aria-hidden="true" />
+      </NavLink>
 
       <img src={navIcon} alt="open navigation" className="nav-mobile-menu" onClick={openNavbar}/>
 

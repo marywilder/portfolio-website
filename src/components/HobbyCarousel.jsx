@@ -20,7 +20,7 @@ const SLIDES = [
 // The picture is a circle centered at (360, 400) in a 720 x 740 box; the caption rides an
 // arc just outside the top of it. Every caption uses the same size, picked so the longest one
 // ("Making art that revolves around my cat") still fits comfortably on the arc.
-const CAPTION_SIZE = 38;
+const CAPTION_SIZE = 44;
 
 // Every GIF flips frames on the same 3-second beat, so if they all start together they all flip
 // together. Each one starts at its own point inside that beat instead: the image isn't given
