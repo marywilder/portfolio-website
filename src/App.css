@@ -3898,7 +3898,7 @@ a.doodle-link {
 }
 .home .title-cloud__img {
   position: absolute;
-  left: 0.12em;
+  left: 0.5em;
   bottom: -1.05em; /* roughly level with the "Product Designer" line, between the name and the intro */
   width: 1.7em;
   opacity: 0.92;
@@ -3911,7 +3911,7 @@ a.doodle-link {
 }
 @media (max-width: 770px) {
   /* keep it on screen: tuck it up and to the right of the last letter */
-  .home .title-cloud__img { left: 0.02em; bottom: -0.7em; width: 1.15em; }
+  .home .title-cloud__img { left: 0.1em; bottom: -0.7em; width: 1.15em; }
 }
 @keyframes masters-float {
   0%, 100% { transform: translateY(0) rotate(5deg); }
@@ -4072,16 +4072,98 @@ a.doodle-link {
 }
 
 /* each nav link gets its own cloud when hovered (cloud1 is the one drifting across the top) */
-.nav-component .projects-link:hover,
-.nav-component .projects-link:focus,
-.nav-component .projects-link:active {
+.nav-component .projects-link:hover {
   background-image: url(./assets/cloud2.svg);
 }
-.nav-component .about-link:not(.contact-link):hover,
-.nav-component .about-link:not(.contact-link):focus,
-.nav-component .about-link:not(.contact-link):active {
+.nav-component .about-link:not(.contact-link):hover {
   background-image: url(./assets/cloud3.svg);
 }
 .nav-component .about-link.contact-link::before {
   background-image: url(./assets/cloud4.svg);
+}
+
+/* desktop: the cloud belongs to hovering only. Clicking a link leaves it focused, and that used to
+   keep an oversized cloud behind it after the mouse moved away. */
+@media (min-width: 771px) {
+  .nav-component .nav-bar-desktop .projects-link:not(:hover),
+  .nav-component .nav-bar-desktop .about-link:not(.contact-link):not(:hover) {
+    background-image: none;
+  }
+}
+
+/* right column: the Education box at its natural height, with the resume link right below it */
+.about-page .about-side {
+  display: flex;
+  flex-direction: column;
+}
+.about-page .about-side .resume-row {
+  padding: 0 2rem;
+}
+@media (min-width: 1024px) {
+  .about-page .about-side {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-top: 2.5rem;
+  }
+  .about-page .about-columns .about-side .about-experience {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+  .about-page .about-side .resume-row {
+    padding: 0 0.5rem;
+  }
+}
+
+/* wide screens: the resume link is centered vertically in the space under the Education box */
+@media (min-width: 1024px) {
+  .about-page .about-side .resume-row {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .about-page .about-side .resume-row .resume-link {
+    margin-top: 0;
+  }
+}
+
+/* phones: the root font size is small there (10px), so the About page lists and the "off the
+   clock" circles need bigger values to be comfortable to read */
+@media (max-width: 770px) {
+  .about-page .experience-item {
+    grid-template-columns: 8rem 1fr;
+    column-gap: 1.4rem;
+    row-gap: 0.2rem;
+    padding: 1.2rem 0;
+  }
+  .about-page .experience-logo {
+    width: calc(var(--logo-w) * 1.3rem);
+  }
+  .about-page .experience-role h3 {
+    font-size: 1.7rem;
+    line-height: 2.1rem;
+  }
+  .about-page .experience-role p {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+  .about-page .experience-dates {
+    font-size: 1.35rem;
+    line-height: 1.9rem;
+  }
+  .about-page .experience-subheading {
+    font-size: 1.5rem;
+    margin-top: 1.2rem;
+  }
+  .about-page .about-experience {
+    padding: 1.6rem 1.4rem;
+  }
+
+  .hobby-slide {
+    width: 18rem;
+  }
+  .hobby-carousel__set {
+    gap: 2rem;
+    padding-right: 2rem;
+  }
 }

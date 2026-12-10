@@ -42,6 +42,9 @@ function App() {
   }, [pathname]);
   useEffect(() => () => clearTimeout(footerTimer.current), []);
 
+  // Arriving on any page starts at its top (the router doesn't reset the scroll position itself).
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+
   const copyFooterEmail = async (e) => {
     e.preventDefault();
     const ok = await copyText(EMAIL_ADDRESS);

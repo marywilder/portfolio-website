@@ -16,7 +16,7 @@ const JOBS = [
   { logo: extravaganzaLogo, width: 5.5, role: 'Contract Web Designer', company: 'Extravaganza Events & Props', dates: 'July 2026 – August 2026 (2-Month Contract)' },
   { logo: brooksLogo, width: 4, role: 'Digital Designer', company: 'Brooks Safety Solutions', dates: 'May 2025 – May 2026' },
   { logo: paperSkyscraperLogo, width: 6.5, role: 'E-commerce and Marketing Manager', company: 'Paper Skyscraper', dates: 'Sep 2023 – Nov 2024' },
-  { logo: pencilIcon, width: 1.8, role: 'Freelance Graphic Designer + Illustrator', dates: '2020 – 2023' },
+  { logo: pencilIcon, width: 5.4, role: 'Graphic Designer + Illustrator', company: 'Freelance', dates: '2020 – 2023' },
 ]
 
 const SCHOOLS = [
@@ -73,35 +73,37 @@ export default function About() {
           </ul>
         </div>
 
-        <div className="about-experience">
-          <h2 className="experience-heading">Education</h2>
-          <ul className="experience-list">
-            {SCHOOLS.map((job) => (
-              <Fragment key={job.company + job.dates}>
-              {job.heading && <li className="experience-subheading" aria-hidden="false">{job.heading}</li>}
-              <li className="experience-item">
-                <img className="experience-logo" style={{ '--logo-w': job.width }} src={job.logo} alt={job.company ? `${job.company} logo` : ''} />
-                <div className="experience-role">
-                  <h3>{job.role}</h3>
-                  <p>{job.company}</p>
-                </div>
-                <span className="experience-dates">{job.dates}</span>
-              </li>
-              </Fragment>
-            ))}
-          </ul>
-        </div>
-        </div>
+        <div className="about-side">
+          <div className="about-experience">
+            <h2 className="experience-heading">Education</h2>
+            <ul className="experience-list">
+              {SCHOOLS.map((job) => (
+                <Fragment key={job.company + job.dates}>
+                {job.heading && <li className="experience-subheading" aria-hidden="false">{job.heading}</li>}
+                <li className="experience-item">
+                  <img className="experience-logo" style={{ '--logo-w': job.width }} src={job.logo} alt={job.company ? `${job.company} logo` : ''} />
+                  <div className="experience-role">
+                    <h3>{job.role}</h3>
+                    <p>{job.company}</p>
+                  </div>
+                  <span className="experience-dates">{job.dates}</span>
+                </li>
+                </Fragment>
+              ))}
+            </ul>
+          </div>
 
-        <div className="resume-row">
-          <a
-            href={resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="resume-link"
-          >
-            View my full resume <span>➜ </span>
-          </a>
+          <div className="resume-row">
+            <a
+              href={resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="resume-link"
+            >
+              View my full resume <span>➜ </span>
+            </a>
+          </div>
+        </div>
         </div>
 
         <h2 className="hobby-heading">Some of my favorite things off the clock:</h2>
