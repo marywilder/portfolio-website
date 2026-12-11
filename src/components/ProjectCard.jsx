@@ -1,10 +1,50 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Carousel from './Carousel';
 import { TAG_COLORS, ToolIcons } from '../data/projects';
 import useReveal from '../utils/useReveal';
 
+// Header banner for a project: the GIF plays once the card has faded in, then the still JPG
+// takes over when the GIF has played through (`duration` is the GIF's total frame time). People
+// who've asked for reduced motion just get the JPG.
+function HeaderGif({ media }) {
+  const boxRef = useRef(null);
+  const [phase, setPhase] = useState('waiting'); // waiting -> gif -> still
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPhase('still');
+      return undefined;
+    }
+    const card = boxRef.current?.closest('.project-card');
+    let timer;
+    const start = () => {
+      setPhase('gif');
+      timer = setTimeout(() => setPhase('still'), media.duration);
+    };
+    if (!card || card.hasAttribute('data-revealed')) {
+      start();
+      return () => clearTimeout(timer);
+    }
+    const watcher = new MutationObserver(() => {
+      if (card.hasAttribute('data-revealed')) { watcher.disconnect(); start(); }
+    });
+    watcher.observe(card, { attributes: true, attributeFilter: ['data-revealed'] });
+    return () => { watcher.disconnect(); clearTimeout(timer); };
+  }, [media.duration]);
+
+  return (
+    <div className="project-card__media project-card__media--header" ref={boxRef}>
+      {phase !== 'waiting' && (
+        <img src={phase === 'gif' ? media.gif : media.still} alt={media.alt} draggable="false" />
+      )}
+    </div>
+  );
+}
+
 function ProjectMedia({ media, onOpenLightbox }) {
   if (!media) return null;
+
+  if (media.type === 'header-gif') return <HeaderGif media={media} />;
 
   if (media.type === 'image') {
     return (
@@ -58,6 +98,7 @@ function ProjectMedia({ media, onOpenLightbox }) {
 export default function ProjectCard({ project, onOpenLightbox }) {
   const revealRef = useReveal();
   const isCarousel = project.media?.type === 'carousel';
+  const isBanner = project.media?.type === 'header-gif';
   const singleLink = project.links && project.links.length === 1 ? project.links[0] : null;
   const isClickable = !isCarousel && (project.minimal || singleLink);
 
@@ -77,27 +118,50 @@ export default function ProjectCard({ project, onOpenLightbox }) {
       className={cardClassName}
       onClick={isClickable ? handleCardClick : undefined}
       role={isClickable ? 'button' : undefined}
+      aria-label={isBanner ? project.title : undefined}
       tabIndex={isClickable ? 0 : undefined}
       onKeyDown={isClickable ? (e) => { if (e.key === 'Enter') handleCardClick(); } : undefined}
     >
-      <div className="project-card__header">
-        {!project.minimal && <h2>{project.title}</h2>}
-        {!project.minimal && project.subtitle && <h5>{project.subtitle}</h5>}
+      {isBanner ? (
+        <>
+          {/* banner cards: image first, then the tags, then a one-sentence description (no title) */}
+          <ProjectMedia media={project.media} onOpenLightbox={onOpenLightbox} />
+          <div className="project-card__header project-card__header--below">
+            <div className="project-card__tags">
+              {project.tags.map(tag => (
+                <span
+                  key={tag}
+                  className="project-card__tag"
+                  style={{ '--tag-color': TAG_COLORS[tag] }}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="project-card__header">
+            {!project.minimal && <h2>{project.title}</h2>}
+            {!project.minimal && project.subtitle && <h5>{project.subtitle}</h5>}
 
-        <div className="project-card__tags">
-          {project.tags.map(tag => (
-            <span
-              key={tag}
-              className="project-card__tag"
-              style={{ '--tag-color': TAG_COLORS[tag] }}
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
+            <div className="project-card__tags">
+              {project.tags.map(tag => (
+                <span
+                  key={tag}
+                  className="project-card__tag"
+                  style={{ '--tag-color': TAG_COLORS[tag] }}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
 
-      <ProjectMedia media={project.media} onOpenLightbox={onOpenLightbox} />
+          <ProjectMedia media={project.media} onOpenLightbox={onOpenLightbox} />
+        </>
+      )}
 
       <div className="project-card__body">
         {!project.minimal && project.description}

@@ -15,10 +15,12 @@ import procreateIcon from '../assets/procreate.jpeg';
 import dreamsIcon from '../assets/icon-dreams.png';
 
 import extravaganza from '../assets/extravaganza screenshot.jpg';
-import tbdprototype from '../assets/alignment-comparison-tbd.mp4';
-import starbucksgif from '../assets/setprefs.mp4';
-import prototypePhone from '../assets/prototype-phone.png';
-import letterboxd from '../assets/letterboxdprototype.mp4';
+import tbdGif from '../assets/tbdgif.gif';
+import tbdHeader from '../assets/tbdheader.jpg';
+import starbucksGif from '../assets/starbucksgif.gif';
+import starbucksHeader from '../assets/starbucksheader.jpg';
+import letterboxdGif from '../assets/letterboxdgif.gif';
+import letterboxdHeader from '../assets/letterboxdheader.jpg';
 
 import lennyVideo from '../assets/lenny_video.mp4';
 import appleOrchardAnimation from '../assets/apple-orchard-animation.mp4';
@@ -152,9 +154,9 @@ export const PROJECTS = [
     order: 2,
     title: 'TBD Product Comparison App',
     tags: ['UX', 'Development', 'Case Study', 'Branding'],
-    media: { type: 'video', variant: 'phone', src: tbdprototype, alt: 'Product comparison app prototype' },
+    media: { type: 'header-gif', gif: tbdGif, still: tbdHeader, duration: 4080, alt: 'Product comparison app prototype' },
     description: (
-      <p>TBD is a personalized product comparison app designed to cut through the noise of online shopping. Built with a team of four during my graduate program at MICA, TBD guides users toward confident, value-aligned purchase decisions. After wrapping up the UX process, I built the responsive case study site itself using HTML and CSS, working alongside Claude Code to help speed up development and polish the front end.</p>
+      <p>A personalized product comparison app that cuts through the noise of online shopping to help people find products that align with their needs, priorities, and values.</p>
     ),
     tools: ['figma', 'html5', 'css3', 'vscode', 'claude'],
     links: [{ href: 'https://marywilder.github.io/tbd_case_study/#/', label: 'View the case study' }],
@@ -178,9 +180,9 @@ export const PROJECTS = [
     order: 4,
     title: 'Starbucks: New Feature Set',
     tags: ['UX', 'Development', 'Case Study'],
-    media: { type: 'phone-video', src: starbucksgif, frame: prototypePhone, alt: 'taste preferences page for starbucks app, displaying how settings are selected through checkboxes' },
+    media: { type: 'header-gif', gif: starbucksGif, still: starbucksHeader, duration: 4480, alt: 'taste preferences page for starbucks app, displaying how settings are selected through checkboxes' },
     description: (
-      <p>During my MPS program, my design team of 3 worked to create a new feature set for an existing product. We chose to make some improvements to the Starbucks app, and we went through the full product design process from <b>wireframing</b> and <b>prototyping</b> to <b>usability testing.</b> After multiple design iterations, we landed on features that address the <b>dietary uncertainty users face</b> in the Starbucks app. I then built the responsive case study website myself using HTML and CSS, with media queries, smooth scrolling, and animations.</p>
+      <p>Rethinking the Starbucks app experience with new features that help customers navigate dietary preferences and make more informed choices.</p>
     ),
     tools: ['figma', 'html5', 'css3', 'vscode'],
     links: [{ href: 'https://marywilder.github.io/starbucks-case-study/#/', label: 'View the case study' }],
@@ -191,9 +193,9 @@ export const PROJECTS = [
     order: 5,
     title: 'Letterboxd: New Feature Set',
     tags: ['UX', 'Case Study', 'Animation'],
-    media: { type: 'video', variant: 'phone', src: letterboxd, alt: 'letterboxd prototype' },
+    media: { type: 'header-gif', gif: letterboxdGif, still: letterboxdHeader, duration: 4720, alt: 'letterboxd prototype' },
     description: (
-      <p>As a Letterboxd user, I noticed that the platform lacks personalized recommendations, making it harder for users to organically discover new movies. To address this, I designed a "Film Finder" quiz, a personalized "Film DNA" feature, and improved movie suggestions to <b>enhance user engagement and discovery.</b> Through this project, I conducted <b>user research</b>, created <b>wireframes</b> that iterated through multiple designs, created a fully-functioning <b>prototype</b>, explored <b>UX choreography</b> ideas, and conducted <b>Usability Testing.</b> This project was part of my master's program.</p>
+      <p>Bringing a more personal touch to movie discovery on Letterboxd through interactive quizzes, personalized film profiles, and smarter recommendations.</p>
     ),
     tools: ['figma'],
     links: [{ href: 'https://www.figma.com/proto/mOafiRr4yObVnkLl3kuKAz/MUXD5103.02?node-id=879-7633&t=GVj8JSBW43lkcfle-0&scaling=scale-down-width&content-scaling=fixed&page-id=857%3A1541&starting-point-node-id=879%3A7633', label: 'View the case study' }],
