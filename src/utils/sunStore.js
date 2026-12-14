@@ -7,6 +7,12 @@ const emit = () => listeners.forEach((l) => l());
 export const sunStore = {
   subscribe(l) { listeners.add(l); return () => listeners.delete(l); },
   getSnapshot: () => state,
+  /** put the sun back in the hero, so arriving on the portfolio page replays the trip */
+  reset() {
+    if (state.phase === 'idle') return;
+    state = { phase: 'idle', from: null };
+    emit();
+  },
   /** start the trip from the hero; `from` is the sun's current on-screen rect */
   startTravel(from) {
     if (state.phase !== 'idle') return;

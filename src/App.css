@@ -4888,3 +4888,9 @@ a.doodle-link {
 @media (min-width: 771px) {
   .nav-component .nav-sun { width: 15rem; left: -0.3rem; top: -1.15rem; }
 }
+
+/* phones: the sun's space opens instantly on arrival, and only eases closed after it flies off */
+@media (max-width: 770px) {
+  .home__art { transition: none; }
+  .home__art--gone { transition: height 1500ms ease 200ms, margin 1500ms ease 200ms; }
+}

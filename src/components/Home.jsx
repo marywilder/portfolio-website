@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useSyncExternalStore } from 'react'
+import React, { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { sunStore } from '../utils/sunStore';
 import location from '../assets/location.svg';
 import useReveal from '../utils/useReveal';
@@ -21,6 +21,8 @@ function Home() {
       else sunStore.dock();
     }, SUN_LOOP_MS);
   };
+  // every visit to this page starts the sun back in the hero (before paint, so it doesn't flash)
+  useLayoutEffect(() => { sunStore.reset(); }, []);
   useEffect(() => {
     // reduced motion: no flight, the sun just rests behind the logo
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) sunStore.dock();

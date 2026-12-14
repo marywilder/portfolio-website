@@ -46,8 +46,9 @@ function Navbar() {
   useEffect(() => { if (sun.phase === 'docked') playSun(); }, [sun.phase]); // eslint-disable-line react-hooks/exhaustive-deps
   const onLogoHover = () => { if (sun.phase === 'docked' && !sunPlay.on) playSun(); };
   // landing on any page other than home: the sun just rests behind the logo
-  // any page other than home: the sun rests behind the logo (also covers leaving home before its trip)
-  useEffect(() => { if (pathname !== '/') sunStore.dock(); }, [pathname]);
+  // on About the sun rests behind the logo (also covers leaving the portfolio before its trip);
+  // every other route shows the portfolio page, which runs the trip itself
+  useEffect(() => { if (pathname === '/about') sunStore.dock(); }, [pathname]);
 
   // the sun flies from where it was in the hero to its spot behind the logo (FLIP: start offset, then release)
   useLayoutEffect(() => {
