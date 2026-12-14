@@ -67,7 +67,11 @@ function App() {
         <div className="email"></div>
         {footerCopied && <span className="copied-toast copied-toast--above" role="status">copied!</span>}
       </a>
-      let's connect!
+      <span className="footer-text" aria-label="let's connect!">
+        {[...`let's connect!`].map((ch, i) => (
+          <span key={i} className="footer-letter" style={{ '--i': i }} aria-hidden="true">{ch === ' ' ? '\u00A0' : ch}</span>
+        ))}
+      </span>
     </div>
   );
 
@@ -90,10 +94,12 @@ function App() {
       <div className="yellow-gradient"></div>
       <div className="blue-gradient-2"></div>
     
+<div className="cloud-layer" aria-hidden="true">
 <img src={cloud1} className="cloud1" alt="" aria-hidden="true" draggable="false"/>
 <img src={cloud2} className="cloud2" alt="" aria-hidden="true" draggable="false"/>
 <img src={cloud3} className="cloud3" alt="" aria-hidden="true" draggable="false"/>
 <img src={cloud4} className="cloud4" alt="" aria-hidden="true" draggable="false"/>
+</div>
 
 
 

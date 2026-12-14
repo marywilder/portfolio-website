@@ -167,22 +167,6 @@ export default function ProjectCard({ project, onOpenLightbox }) {
         {!project.minimal && project.description}
 
         {project.tools && <ToolIcons tools={project.tools} />}
-
-        {!project.minimal && project.links && project.links.length > 0 && (
-          <div className={`project-card__links${project.links.length > 1 ? ' project-card__links--persist' : ''}`}>
-            {project.links.map(link => (
-              <a
-                key={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                href={link.href}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <button>{link.label}</button>
-              </a>
-            ))}
-          </div>
-        )}
       </div>
     </article>
   );

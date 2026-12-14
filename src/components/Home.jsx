@@ -1,11 +1,33 @@
-import React from 'react'
+import React, { useEffect, useRef, useSyncExternalStore } from 'react'
+import { sunStore } from '../utils/sunStore';
 import location from '../assets/location.svg';
 import useReveal from '../utils/useReveal';
 import sunAnimated from '../assets/sun-animated.gif';
 import mastersCloud from '../assets/masterscloud.png';
 import sunStill from '../assets/sun-still.png';
 
+// the face sun waits a moment in the hero, then flies up behind the nav logo
+const SUN_LOOP_MS = 2800;
+
 function Home() {
+  const sun = useSyncExternalStore(sunStore.subscribe, sunStore.getSnapshot);
+  const sunRef = useRef(null);
+  const timerRef = useRef(null);
+  const startTimer = () => {
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      const el = sunRef.current;
+      if (el) sunStore.startTravel(el.getBoundingClientRect());
+      else sunStore.dock();
+    }, SUN_LOOP_MS);
+  };
+  useEffect(() => {
+    // reduced motion: no flight, the sun just rests behind the logo
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) sunStore.dock();
+    // a cached GIF can finish loading before React attaches onLoad
+    if (sunRef.current?.complete && sunRef.current.naturalWidth) startTimer();
+    return () => clearTimeout(timerRef.current);
+  }, []);
   const detailsRef = useReveal();
   const introRef = useReveal();
   return (
@@ -13,11 +35,11 @@ function Home() {
       <div className="home__text">
       <div className="name">
         {/* inside .name so the sun's sticky travel ends where the intro paragraph begins */}
-        <div className="home__art">
+        <div className={`home__art${sun.phase !== 'idle' ? ' home__art--gone' : ''}`}>
           {/* animated sun; visitors who've asked for reduced motion get the still one */}
           <picture>
             <source srcSet={sunStill} media="(prefers-reduced-motion: reduce)" />
-            <img className="home__sun" src={sunAnimated} alt="" aria-hidden="true" draggable="false" />
+            <img ref={sunRef} className="home__sun" src={sunAnimated} alt="" aria-hidden="true" draggable="false" onLoad={startTimer} />
           </picture>
         </div>
         <div className="title">
@@ -31,7 +53,7 @@ function Home() {
             </span>
           ))}
           <span className="title-cloud">
-            <img className="title-cloud__img" src={mastersCloud} alt="Master's in UX Design" draggable="false" />
+            <img className="title-cloud__img" src={mastersCloud} alt="" aria-hidden="true" draggable="false" />
           </span>
         </div>
         <div className="name-details reveal" ref={detailsRef}>
@@ -39,6 +61,8 @@ function Home() {
             <strong className="title-span__role">Product Designer</strong>
             <span className="title-span__skills">UX · Visual Design · Creative Web</span>
           </div>
+          {/* phones: the "Master's in UX Design" cloud sits under the skills line instead of beside the name */}
+          <img className="masters-cloud-mobile" src={mastersCloud} alt="Master's in UX Design" draggable="false" />
           <div className="location-container">
             <img src={location} className="location-icon" alt="location pin"/>
             Charlotte, NC

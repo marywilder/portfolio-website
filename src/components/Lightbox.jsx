@@ -1,3 +1,4 @@
+import xIcon from '../assets/x.svg';
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -12,7 +13,7 @@ export default function Lightbox({ src, alt, type = 'video', onClose }) {
 
   return createPortal(
     <div className="lightbox-overlay" onClick={onClose}>
-      <button className="lightbox-close" onClick={onClose} aria-label="Close">×</button>
+      <button className="lightbox-close" onClick={onClose} aria-label="Close"><img src={xIcon} alt="" draggable="false" /></button>
       {type === 'video' ? (
         <video
           src={src}

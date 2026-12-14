@@ -637,7 +637,7 @@ footer a:hover {
 
 
  .linkedin {
-  background-image: url(./assets/linkedin.png);
+  background-image: url(./assets/linkedin-icon.svg);
   background-repeat: no-repeat;
   background-size: contain;
   background-position: center;
@@ -648,7 +648,7 @@ footer a:hover {
 
 
 .email {
-  background-image: url(./assets/mail.png);
+  background-image: url(./assets/mail.svg);
   background-repeat: no-repeat;
   background-size: contain;
   background-position: center;
@@ -656,9 +656,6 @@ footer a:hover {
   height: 3rem;
 }
 
-.email:hover {
-  filter: brightness(1.08);
-}
 
 
 .cloud1 {
@@ -3885,7 +3882,7 @@ a.doodle-link {
 }
 
 .home .title {
-  text-shadow: 0 0 .5rem rgba(255, 255, 255, 0.5);
+  text-shadow: none;
 }
 
 /* "Master's in UX Design" cloud floating in place beside "wilder" */
@@ -4195,4 +4192,603 @@ a.doodle-link {
 }
 .project-card__header--below + .project-card__body > p:first-child {
   margin-top: 0.4rem;
+}
+
+/* footer icons: grow slightly on hover (instead of lightening) */
+.footer-front .linkedin,
+.footer-front .email {
+  transition: transform 220ms cubic-bezier(.22, .61, .36, 1);
+}
+.footer-front a:hover .linkedin,
+.footer-front a:hover .email,
+.footer-front a:focus-visible .linkedin,
+.footer-front a:focus-visible .email {
+  transform: scale(1.08);
+  filter: none;
+}
+
+/* footer entrance: icons pop in, then the text types in letter by letter,
+   each time the footer is revealed at the bottom of the page */
+.footer-front .linkedincontainer,
+.footer-front .emailcontainer {
+  opacity: 0;
+  transform: translateY(1rem) scale(.6);
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+.app--footer-end .footer-front .linkedincontainer,
+.app--footer-end .footer-front .emailcontainer {
+  opacity: 1;
+  transform: none;
+  transition: opacity 500ms ease 250ms, transform 600ms cubic-bezier(.34, 1.56, .64, 1) 250ms;
+}
+.app--footer-end .footer-front .emailcontainer {
+  transition-delay: 400ms;
+}
+.footer-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(.8rem) scale(.7);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+.app--footer-end .footer-letter {
+  opacity: 1;
+  transform: none;
+  transition: opacity 350ms ease calc(650ms + var(--i) * 60ms),
+              transform 500ms cubic-bezier(.34, 1.56, .64, 1) calc(650ms + var(--i) * 60ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-front .linkedincontainer,
+  .footer-front .emailcontainer,
+  .footer-letter,
+  .app--footer-end .footer-front .linkedincontainer,
+  .app--footer-end .footer-front .emailcontainer,
+  .app--footer-end .footer-letter { transition: none; }
+}
+
+/* contact dropdown: icons sit in front of their labels; the email never wraps on desktop */
+.contact-dropdown__icon { width: 1.5rem; }
+.contact-dropdown__email { white-space: nowrap; }
+.contact-dropdown--inline .contact-dropdown__icon { margin-left: 0; }
+@media (max-width: 770px) {
+  .contact-dropdown__icon { width: 2rem; }
+  .contact-dropdown--inline .copied-toast { margin-left: 2.8rem; }
+  .contact-dropdown--inline .contact-dropdown__email { overflow-wrap: normal; }
+}
+
+/* the copy icon trails the email address, at the original (location-pin) size */
+.contact-dropdown__icon--copy { width: 1.2rem; }
+@media (max-width: 770px) {
+  .contact-dropdown__icon--copy { width: 2rem; }
+}
+
+/* ===== mobile nav: a cloud grows from the top-right corner to hold the links ===== */
+.nav-cloud, .nav-toggle { display: none; }
+
+@media (max-width: 770px) {
+  .nav-component {
+    --cloud-w: 13rem;                     /* collapsed cloud */
+    --cloud-h: calc(var(--cloud-w) * 569 / 896);
+    --cloud-open-w: 78vw;                 /* expanded cloud */
+    --cloud-open-h: calc(var(--cloud-open-w) * 1756 / 1138);
+  }
+
+  .nav-cloud {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: var(--cloud-open-w);
+    height: var(--cloud-open-h);
+    z-index: 10;
+    pointer-events: none;
+    filter: drop-shadow(0 0.3rem 0.8rem rgba(39, 32, 25, 0.12));
+  }
+  .nav-cloud img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: block;
+    -webkit-user-drag: none;
+  }
+  .nav-cloud__collapsed {
+    width: var(--cloud-w);
+    height: var(--cloud-h);
+    opacity: 1;
+    transition: opacity 200ms ease 150ms;
+  }
+  /* the expanded cloud is stretched to the collapsed cloud's size, then grows to its own */
+  .nav-cloud__expanded {
+    width: var(--cloud-w);
+    height: var(--cloud-h);
+    object-fit: fill;
+    opacity: 0;
+    transition: width 650ms cubic-bezier(.3, 1.25, .5, 1), height 650ms cubic-bezier(.3, 1.25, .5, 1),
+                opacity 250ms ease;
+  }
+  .nav-cloud--open .nav-cloud__collapsed { opacity: 0; transition-delay: 0ms; }
+  .nav-cloud--open .nav-cloud__expanded {
+    width: var(--cloud-open-w);
+    height: var(--cloud-open-h);
+    opacity: 1;
+  }
+
+  /* menu button: three rounded blue bars that turn into an X */
+  .nav-toggle {
+    display: block;
+    position: fixed;
+    top: 1.8rem;
+    right: 4.8rem;
+    width: 3.4rem;
+    height: 3.4rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    z-index: 12;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-toggle span {
+    position: absolute;
+    left: 0.2rem;
+    right: 0.2rem;
+    height: 0.4rem;
+    border-radius: 0.4rem;
+    background: var(--dark-blue);
+    transition: transform 400ms cubic-bezier(.34, 1.3, .64, 1), opacity 200ms ease, top 300ms ease;
+  }
+  .nav-toggle span:nth-child(1) { top: 0.7rem; }
+  .nav-toggle span:nth-child(2) { top: 1.5rem; }
+  .nav-toggle span:nth-child(3) { top: 2.3rem; }
+  .nav-toggle--open span:nth-child(1) { top: 1.5rem; transform: rotate(45deg); }
+  .nav-toggle--open span:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+  .nav-toggle--open span:nth-child(3) { top: 1.5rem; transform: rotate(-45deg); }
+
+  /* the links sit on the expanded cloud: no flying-out panel */
+  .nav-component .mobile-menu {
+    top: 0;
+    right: 0;
+    width: var(--cloud-open-w);
+    height: var(--cloud-open-h);
+    padding-top: 8.5rem;
+    box-sizing: border-box;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: none;
+    z-index: 11;
+    overflow: visible;
+    align-items: flex-start;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 150ms ease, visibility 0s linear 150ms;
+  }
+  .nav-component .mobile-menu.nav-expanded {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 1ms linear 300ms, visibility 0s linear 300ms;
+  }
+  .nav-component .mobile-menu .nav-links-mobile {
+    padding-left: 22%;
+    gap: 3rem;
+  }
+  .nav-component .nav-expanded .projects-link,
+  .nav-component .nav-expanded .about-link {
+    animation-delay: 380ms;
+    animation-fill-mode: backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-cloud__collapsed, .nav-cloud__expanded, .nav-toggle span,
+  .nav-component .mobile-menu, .nav-component .mobile-menu.nav-expanded { transition: none; }
+  .nav-component .nav-expanded .projects-link,
+  .nav-component .nav-expanded .about-link { animation: none; }
+}
+
+@media (max-width: 770px) {
+  /* tighter, so the contact dropdown still fits on the cloud when it opens */
+  .nav-component .mobile-menu { padding-top: 7.5rem; }
+  .nav-component .mobile-menu .nav-links-mobile { gap: 2rem; }
+}
+
+/* the mail icon is pale, so outline it a little on the white cloud */
+@media (max-width: 770px) {
+  .contact-dropdown--inline .contact-dropdown__icon--email:not(.contact-dropdown__icon--copy) {
+    filter: drop-shadow(0 0 0.1rem var(--dark-blue)) drop-shadow(0 0 0.1rem var(--dark-blue));
+  }
+}
+
+/* smaller expanded cloud, collapsed cloud cropped on its right edge, icon tucked into the corner */
+@media (max-width: 770px) {
+  .nav-component {
+    --cloud-open-w: 68vw;
+    --cloud-vis-w: 10.5rem; /* visible width of the collapsed cloud after cropping */
+  }
+  .nav-cloud { overflow: hidden; }
+  .nav-cloud img.nav-cloud__collapsed { right: calc(var(--cloud-vis-w) - var(--cloud-w)); }
+  .nav-cloud__expanded { width: var(--cloud-vis-w); }
+  .nav-cloud--open .nav-cloud__expanded { width: var(--cloud-open-w); }
+  .nav-toggle { right: 2.6rem; top: 1.6rem; }
+}
+
+/* ===== mobile nav links: type in letter by letter, and share one hover (hot pink + a little growth) ===== */
+.nav-letter { display: inline; }
+
+@media (max-width: 770px) {
+  .nav-component .mobile-menu .nav-links-mobile { padding-left: 34%; }
+
+  /* no more flying in: the links are always "there", their letters appear once the cloud has grown */
+  .nav-component .mobile-menu .nav-links-mobile > a,
+  .nav-component .mobile-menu .nav-links-mobile > .contact-item > a.contact-link,
+  .nav-component .nav-expanded .projects-link,
+  .nav-component .nav-expanded .about-link {
+    opacity: 1;
+    animation: none;
+  }
+  .nav-letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.8rem) scale(0.7);
+    transition: opacity 120ms ease, transform 120ms ease;
+  }
+  .nav-component .nav-expanded .nav-letter {
+    opacity: 1;
+    transform: none;
+    transition: opacity 300ms ease calc(420ms + var(--row) * 220ms + var(--i) * 45ms),
+                transform 450ms cubic-bezier(.34, 1.56, .64, 1) calc(420ms + var(--row) * 220ms + var(--i) * 45ms);
+  }
+
+  /* same hover for all three: hot pink and slightly bigger, no cloud behind */
+  .nav-component .nav-links-mobile > a,
+  .nav-component .nav-links-mobile > .contact-item > a.contact-link {
+    transform-origin: left center;
+    transition: color 200ms ease, transform 250ms cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .nav-component .nav-links-mobile > a:hover,
+  .nav-component .nav-links-mobile > a:focus-visible,
+  .nav-component .nav-links-mobile > .contact-item > a.contact-link:hover,
+  .nav-component .nav-links-mobile > .contact-item > a.contact-link:focus-visible {
+    color: var(--dark-pink);
+    transform: scale(1.07);
+    background-image: none;
+  }
+  .nav-component .nav-links-mobile > .contact-item > a.contact-link::before { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-letter, .nav-component .nav-expanded .nav-letter { transition: none; }
+}
+
+@media (max-width: 770px) {
+  .nav-component .mobile-menu .nav-links-mobile { padding-left: 28%; }
+}
+
+@media (max-width: 770px) {
+  .nav-component .mobile-menu .nav-links-mobile { padding-left: 32%; }
+}
+
+@media (max-width: 770px) {
+  .nav-component .mobile-menu { padding-top: 10rem; }
+  .nav-component .mobile-menu .nav-links-mobile { padding-left: 36%; font-size: 2.8rem; }
+}
+
+/* expanded cloud: crop the top so it's shorter (the cloud is pulled up, the links follow) */
+@media (max-width: 770px) {
+  .nav-component { --cloud-crop: 11vw; }
+  .nav-cloud { height: calc(var(--cloud-open-h) - var(--cloud-crop)); }
+  .nav-cloud img.nav-cloud__expanded {
+    transition: width 650ms cubic-bezier(.3, 1.25, .5, 1), height 650ms cubic-bezier(.3, 1.25, .5, 1),
+                top 650ms cubic-bezier(.3, 1.25, .5, 1), opacity 250ms ease;
+  }
+  .nav-cloud--open img.nav-cloud__expanded { top: calc(var(--cloud-crop) * -1); }
+  .nav-component .mobile-menu {
+    height: calc(var(--cloud-open-h) - var(--cloud-crop));
+    padding-top: calc(10rem - var(--cloud-crop));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-cloud img.nav-cloud__expanded { transition: none; }
+}
+
+/* crop the cloud a bit more; links go back to their original spot (only nudged up while Contact is open, so it still fits) */
+@media (max-width: 770px) {
+  .nav-component { --cloud-crop: 16vw; }
+  .nav-component .mobile-menu { padding-top: 10rem; }
+  .nav-component .mobile-menu .nav-links-mobile { transition: transform 300ms ease; }
+  .nav-component .mobile-menu .nav-links-mobile.is-contact-open { transform: translateY(-4.5rem); }
+}
+
+/* menu icons: hamburger.svg and x.svg swap with a little spin */
+.lightbox-close { width: 3.2rem; height: 3.2rem; padding: 0; }
+.lightbox-close img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+@media (max-width: 770px) {
+  .nav-toggle span { display: none; }
+  .nav-toggle__icon {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 200ms ease, transform 450ms cubic-bezier(.34, 1.4, .64, 1);
+  }
+  .nav-toggle__icon--menu { opacity: 1; transform: none; }
+  .nav-toggle__icon--close { opacity: 0; transform: rotate(-90deg) scale(.5); }
+  .nav-toggle--open .nav-toggle__icon--menu { opacity: 0; transform: rotate(90deg) scale(.5); }
+  .nav-toggle--open .nav-toggle__icon--close { opacity: 1; transform: none; }
+}
+@media (min-width: 771px) { .nav-toggle__icon { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-toggle__icon { transition: none; } }
+
+/* a touch of extra corner rounding on the menu and close icons */
+.nav-toggle__icon, .lightbox-close img { filter: url(#soften-corners); }
+
+/* nav icons only: a slightly lighter blue */
+.nav-toggle__icon { filter: url(#soften-corners-light); }
+
+/* ===== intro sun: plays in the hero, then flies up behind the nav logo ===== */
+/* once the sun has left, its art is invisible (the flying copy lives in the nav) */
+.home__art--gone .home__sun { visibility: hidden; }
+
+/* phones: the sun sits above the name, then that space closes up after it flies off */
+@media (max-width: 770px) {
+  .home__art {
+    display: block;
+    height: 9rem;
+    margin-top: 1rem;
+    overflow: hidden;
+    pointer-events: none;
+    text-align: center;
+    transition: height 1500ms ease 200ms, margin 1500ms ease 200ms;
+  }
+  .home__art picture { display: contents; }
+  .home__sun { display: block; width: 8rem; height: auto; margin: 0 auto; }
+  .home__art--gone { height: 0; margin-top: 0; }
+}
+
+.nav-component .nav-logo__mark {
+  position: relative;
+  z-index: 1;
+  transition: background-color 1200ms ease;
+}
+.nav-component .nav-logo--sun .nav-logo__mark { background-color: var(--dark-orange); }
+
+.nav-component .nav-sun {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: 4.2rem;
+  height: auto;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  pointer-events: none;
+  transition: transform 3.4s cubic-bezier(.45, .05, .3, 1);
+}
+@media (max-width: 770px) {
+  .nav-component .nav-sun { width: 6.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-component .nav-sun { transition: none; }
+  .nav-component .nav-logo__mark { transition: none; }
+}
+
+/* bigger sun, centered on the logo so the screen corner crops it; the "mw" sits inside its lighter disc */
+.nav-component .nav-sun {
+  width: 8.4rem;
+  aspect-ratio: 1;
+}
+@media (max-width: 770px) {
+  .nav-component .nav-sun { width: 12rem; }
+}
+.nav-component .nav-sun img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+}
+.nav-sun__face { opacity: 0; }
+.nav-sun__plain { opacity: 1; }
+.nav-sun[data-fly="start"] .nav-sun__face { opacity: 1; transition: none; }
+.nav-sun[data-fly="start"] .nav-sun__plain { opacity: 0; transition: none; }
+.nav-sun[data-fly="go"] .nav-sun__face,
+.nav-sun[data-fly="go"] .nav-sun__plain { transition: opacity 900ms ease 2.1s; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-sun[data-fly="go"] .nav-sun__face,
+  .nav-sun[data-fly="go"] .nav-sun__plain { transition: none; }
+}
+
+/* sun: much larger, with its centre tucked toward the screen corner (like the reference), so the corner crops it.
+   Offsets are relative to the logo's top-left; the "mw" sits inside the lighter disc. */
+.nav-component .nav-sun {
+  width: 12.5rem;
+  left: 0.8rem;
+  top: -0.1rem;
+}
+@media (min-width: 771px) and (max-width: 1023px) {
+  .nav-component .nav-sun { top: -2.6rem; }
+}
+@media (max-width: 770px) {
+  .nav-component .nav-sun { width: 20rem; left: 1.2rem; top: 0.2rem; }
+}
+
+/* the "mw" logo is white (before and after the sun arrives) */
+.nav-component .nav-logo__mark,
+.nav-component .nav-logo--sun .nav-logo__mark { background-color: #fff; }
+
+/* bigger logo (reads like a cloud over the sun), centered on the nav links / menu button; smaller sun */
+.nav-component .nav-logo { top: 1.3rem; left: 1.2rem; }
+.nav-component .nav-logo__mark { --logo-h: 2.2rem; }
+.nav-component .nav-sun { width: 10rem; left: 1.6rem; top: 0.5rem; }
+@media (min-width: 771px) and (max-width: 1023px) {
+  .nav-component .nav-logo { top: 3.8rem; }
+  .nav-component .nav-sun { top: -2rem; }
+}
+@media (max-width: 770px) {
+  .nav-component .nav-logo { top: 1.6rem; left: 2rem; }
+  .nav-component .nav-logo__mark { --logo-h: 3.4rem; }
+  .nav-component .nav-sun { width: 16rem; left: 1.6rem; top: 0.7rem; }
+}
+
+/* desktop + tablet: smaller logo and sun (mobile keeps its sizes) */
+@media (min-width: 771px) {
+  .nav-component .nav-logo { top: 1.55rem; left: 1.2rem; }
+  .nav-component .nav-logo__mark { --logo-h: 1.7rem; }
+  .nav-component .nav-sun { width: 7.5rem; left: 1rem; top: 0.05rem; }
+}
+@media (min-width: 771px) and (max-width: 1023px) {
+  .nav-component .nav-logo { top: 4.05rem; }
+  .nav-component .nav-sun { top: -2.45rem; }
+}
+
+/* the corner sun, a touch darker so the pale logo stands out against it */
+.nav-component .nav-sun { filter: brightness(0.9) saturate(1.1); }
+
+/* the "mw" logo: the original light pink (the paler #ffe8ee read as white against the sun) */
+.nav-component .nav-logo__mark,
+.nav-component .nav-logo--sun .nav-logo__mark { background-color: #ffd3de; }
+
+/* the "mw" logo: very light pink, between the original and the near-white version */
+.nav-component .nav-logo__mark,
+.nav-component .nav-logo--sun .nav-logo__mark { background-color: #ffe3ea; }
+
+/* hovering the corner sun (or logo) plays it again */
+.nav-component .nav-sun--docked { pointer-events: auto; }
+
+/* phones: larger footer icons and text */
+@media (max-width: 770px) {
+  .footer-front { padding: 0 2rem 2.2rem 2rem; font-size: 2rem; letter-spacing: 0.12rem; }
+  .footer-front a { font-size: 2rem; }
+  .footer-front .linkedin,
+  .footer-front .email { width: 4.2rem; height: 4.2rem; }
+  .footer-front .linkedincontainer,
+  .footer-front .emailcontainer { padding: 0.5rem 1rem; }
+  .footer-front .footer-row { gap: 1.6rem; }
+  .footer-front .linkedincontainer { margin-right: -1.2rem; }
+}
+
+/* phones: larger footer text (a bit smaller again on very narrow screens so it stays on the row) */
+@media (max-width: 770px) {
+  .footer-front, .footer-front a { font-size: 2.6rem; }
+  .footer-front { letter-spacing: 0.1rem; }
+}
+@media (max-width: 360px) {
+  .footer-front, .footer-front a { font-size: 2rem; }
+}
+
+/* mobile nav contact rows: no outline on the mail icon (just slightly darker), and bigger LinkedIn + mail icons */
+@media (max-width: 770px) {
+  .contact-dropdown--inline .contact-dropdown__icon--email:not(.contact-dropdown__icon--copy) {
+    filter: brightness(0.88);
+  }
+  .contact-dropdown--inline .contact-dropdown__icon--linkedin,
+  .contact-dropdown--inline .contact-dropdown__icon--email:not(.contact-dropdown__icon--copy) {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+}
+
+/* the bigger contact rows need a little more room on the cloud while Contact is open */
+@media (max-width: 770px) {
+  .nav-component .mobile-menu .nav-links-mobile.is-contact-open { transform: translateY(-7.5rem); }
+  .nav-component .nav-links-mobile .contact-dropdown--inline a { padding-top: 0.2rem; padding-bottom: 0.2rem; }
+}
+
+@media (max-width: 770px) {
+  .nav-component .mobile-menu .nav-links-mobile.is-contact-open { transform: translateY(-4.8rem); gap: 0.9rem; }
+  .nav-component .mobile-menu .nav-links-mobile { transition: transform 300ms ease, gap 300ms ease; }
+}
+
+/* mobile nav: the mail icon is wider than it is tall, so give it a wider box (its label stays lined up with "LinkedIn") */
+@media (max-width: 770px) {
+  .contact-dropdown--inline .contact-dropdown__icon--email:not(.contact-dropdown__icon--copy) {
+    width: 4.6rem;
+    height: 3.4rem;
+    margin-right: -1.4rem;
+  }
+}
+
+@media (max-width: 770px) {
+  .contact-dropdown--inline .contact-dropdown__icon--email:not(.contact-dropdown__icon--copy) {
+    width: 4.4rem;
+    margin-right: -0.4rem;
+  }
+}
+
+/* the Master's cloud: beside the name on tablet/desktop, under the skills line on phones */
+.masters-cloud-mobile { display: none; }
+@media (max-width: 770px) {
+  .home .title-cloud { display: none; }
+  .home .masters-cloud-mobile {
+    display: block;
+    width: 18rem;
+    max-width: 70%;
+    height: auto;
+    margin: 1.2rem auto 0;
+    opacity: 0.95;
+    pointer-events: none;
+    animation: masters-float 7s ease-in-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .masters-cloud-mobile { animation: none; }
+}
+
+/* phones: smaller cloud floating at the left of the intro headlines */
+@media (max-width: 770px) {
+  .home .name-details { position: relative; }
+  .home .masters-cloud-mobile {
+    position: absolute;
+    left: 0.2rem;
+    top: -2.2rem;
+    width: 7rem;
+    max-width: none;
+    margin: 0;
+    z-index: 1;
+  }
+}
+
+@media (max-width: 770px) {
+  .home .masters-cloud-mobile { left: 0; top: -3.2rem; width: 6.6rem; }
+}
+
+@media (max-width: 770px) {
+  .home .masters-cloud-mobile { left: 0; top: -2.9rem; width: 6rem; }
+}
+
+/* phones: no "Master's in UX Design" cloud at all (tablet/desktop keep it beside the name) */
+@media (max-width: 770px) {
+  .home .masters-cloud-mobile,
+  .home .title-cloud { display: none; }
+}
+
+/* tablet (771-1023px): nav links at the same height as desktop, logo and sun with them */
+@media (min-width: 771px) and (max-width: 1023px) {
+  .nav-bar-desktop { padding-top: 0.5rem; margin-top: 0.5rem; }
+  .nav-component .nav-logo { top: 1.55rem; }
+  .nav-component .nav-sun { top: 0.05rem; }
+}
+
+@media (min-width: 771px) and (max-width: 1023px) {
+  .nav-bar-desktop { padding-top: 0; }
+}
+
+/* The drifting clouds are absolutely positioned and travel past the right edge of the screen.
+   Because nothing between them and the page clipped them, the page became wider than the
+   viewport for part of every cycle, and phones zoom out to fit that wider page (the footer then
+   stops matching the screen width). This layer clips them horizontally. */
+.cloud-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+  pointer-events: none;
 }
