@@ -9,6 +9,7 @@ import micaLogo from '../assets/mica.svg';
 import codecademyLogo from '../assets/codecademy.svg';
 import ohioLogo from '../assets/ohio_university.svg';
 import pencilIcon from '../assets/pencil.png';
+import locationIcon from '../assets/location.svg';
 import resume from '../assets/Mary-Wilder-Product-Designer-Resume-Website.pdf';
 
 const JOBS = [
@@ -47,10 +48,19 @@ export default function About() {
 </h2>
 <div className="about-profile">
         <img src={hello} className="profile-pic1"alt="headshot of Mary cropped in a circle, with the word 'hello!' and illustrated flowers bordering the top of the image."/>
-        <div><h2>I’m Mary<span className="body-font">, a designer who loves bringing digital ideas to life, based in Charlotte, NC.</span></h2>
-        <p>
-  My background spans <b>design</b>, <b>front-end development</b>, <b>marketing</b>, and recently earned a Master's Degree in <b>UX Design</b>. I love solving messy problems, asking a lot of questions, and getting to the heart of what people actually need. I try to bring curiosity, empathy, and a little bit of fun to all the things I make!
-</p>
+        <div>
+          <h2>Hi, I’m Mary!</h2>
+          <p>
+            <img src={locationIcon} className="about-location-pin" alt="" aria-hidden="true" draggable="false" />
+            <b>Currently based in Charlotte, NC.</b><br />
+            I try to bring empathy, intention, and a little bit of fun to everything I make.
+          </p>
+          <p>
+            I'm a <b>Product Designer</b> with a background in <b>graphic design, illustration,</b> and <b>front-end development,</b> and I earned my <b>Master's in UX Design</b> from MICA in 2025. One theme has continued to run through my career:<br/> <strong className="about-highlight">staying curious and a love for learning new things!</strong>
+          </p>
+          <p>
+            At the heart of it, I want to make digital experiences feel a little <b>more human</b>, <b>useful</b>, and <b>enjoyable.</b> Thanks for stopping by. Let's connect!
+          </p>
 </div>
         </div>
 

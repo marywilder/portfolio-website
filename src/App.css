@@ -4894,3 +4894,21 @@ a.doodle-link {
   .home__art { transition: none; }
   .home__art--gone { transition: height 1500ms ease 200ms, margin 1500ms ease 200ms; }
 }
+
+/* "Product Designer" in the hero: a lighter weight */
+.home .title-span__role { font-weight: 500; }
+
+/* location pin in front of "Currently based in Charlotte, NC." */
+.about-page .about-intro .about-location-pin {
+  display: inline-block;
+  width: auto;
+  height: 1.1em;
+  margin: 0 0.45em 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  vertical-align: -0.18em;
+}
+
+/* highlighted line in the About intro */
+.about-page .about-intro .about-highlight { font-weight: 700; color: var(--dark-blue); font-style: italic; }

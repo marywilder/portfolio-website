@@ -43,36 +43,50 @@ function Navbar() {
     sunPlayTimer.current = setTimeout(() => setSunPlay((p) => ({ ...p, on: false })), 6400);
   };
   useEffect(() => () => clearTimeout(sunPlayTimer.current), []);
-  useEffect(() => { if (sun.phase === 'docked') playSun(); }, [sun.phase]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (sun.phase !== 'docked') return;
+    if (sunRef.current) { sunRef.current.style.transition = ''; sunRef.current.style.transform = ''; }
+    playSun();
+  }, [sun.phase]); // eslint-disable-line react-hooks/exhaustive-deps
   const onLogoHover = () => { if (sun.phase === 'docked' && !sunPlay.on) playSun(); };
   // landing on any page other than home: the sun just rests behind the logo
   // on About the sun rests behind the logo (also covers leaving the portfolio before its trip);
   // every other route shows the portfolio page, which runs the trip itself
   useEffect(() => { if (pathname === '/about') sunStore.dock(); }, [pathname]);
 
-  // the sun flies from where it was in the hero to its spot behind the logo (FLIP: start offset, then release)
+  // The sun flies from the hero to behind the "mw" at the size it already is, and only once it has
+  // arrived does it grow into its final corner size (FLIP: offset to the start, then release in two steps).
   useLayoutEffect(() => {
     if (sun.phase !== 'moving' || !sun.from) return;
     const el = sunRef.current;
-    const logo = logoRef.current;
-    if (!el || !logo) { sunStore.dock(); return; }
+    const mark = logoRef.current?.querySelector('.nav-logo__mark');
+    if (!el || !mark) { sunStore.dock(); return; }
     const end = el.getBoundingClientRect();      // docked rect (no transform yet)
+    const logo = mark.getBoundingClientRect();
     const f = sun.from;
-    const dx = (f.left + f.width / 2) - (end.left + end.width / 2);
-    const dy = (f.top + f.height / 2) - (end.top + end.height / 2);
+    const centerX = end.left + end.width / 2;
+    const centerY = end.top + end.height / 2;
     const scale = f.width / end.width;
+    const at = (x, y) => `translate(-50%, -50%) translate(${x - centerX}px, ${y - centerY}px) scale(${scale})`;
     el.dataset.fly = 'start';
     el.style.transition = 'none';
-    el.style.transform = `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(${scale})`;
+    el.style.transform = at(f.left + f.width / 2, f.top + f.height / 2);
     el.getBoundingClientRect(); // commit the start position
+    let growing = false;
     const raf = requestAnimationFrame(() => {
       el.dataset.fly = 'go';
-      el.style.transition = '';
-      el.style.transform = '';
+      el.style.transition = 'transform 3s cubic-bezier(.45, .05, .3, 1)';
+      el.style.transform = at(logo.left + logo.width / 2, logo.top + logo.height / 2);
     });
-    const done = (e) => { if (e.propertyName === 'transform') sunStore.dock(); };
+    const done = (e) => {
+      if (e.target !== el || e.propertyName !== 'transform') return;
+      if (growing) { sunStore.dock(); return; }
+      growing = true;                             // behind the "mw" now: grow into place
+      el.style.transition = 'transform 1.4s cubic-bezier(.34, 1.2, .64, 1)';
+      el.style.transform = '';
+    };
     el.addEventListener('transitionend', done);
-    const fallback = setTimeout(() => sunStore.dock(), 4500);
+    const fallback = setTimeout(() => sunStore.dock(), 6000);
     return () => { cancelAnimationFrame(raf); clearTimeout(fallback); el.removeEventListener('transitionend', done); };
   }, [sun.phase, sun.from]);
   const navRef = useRef();
