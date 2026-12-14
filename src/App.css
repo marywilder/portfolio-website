@@ -4792,3 +4792,99 @@ a.doodle-link {
   overflow-y: visible;
   pointer-events: none;
 }
+
+/* corner sun: not clipped by the screen edge, centered on the "mw", smaller, and back to its original colors */
+.nav-component .nav-sun {
+  left: 50%;
+  top: 50%;
+  width: 4.6rem;
+  filter: none;
+}
+@media (max-width: 770px) {
+  .nav-component .nav-sun { left: 50%; top: 50%; width: 6.4rem; }
+}
+
+/* white logo; smaller on phones (still centered on the menu button); phone nav links sit a little higher */
+.nav-component .nav-logo__mark,
+.nav-component .nav-logo--sun .nav-logo__mark { background-color: #fff; }
+@media (max-width: 770px) {
+  .nav-component .nav-logo { top: 1.9rem; }
+  .nav-component .nav-logo__mark { --logo-h: 2.8rem; }
+  .nav-component .mobile-menu { padding-top: 8.5rem; }
+  /* open Contact keeps the same final spot as before (it just starts 1.5rem higher) */
+  .nav-component .mobile-menu .nav-links-mobile.is-contact-open { transform: translateY(-3.3rem); }
+}
+
+/* corner sun: as large as fits without its ray tips touching the screen edge, still centered on the "mw" */
+.nav-component .nav-sun { width: 5.4rem; }
+@media (max-width: 770px) {
+  .nav-component .nav-sun { width: 7.4rem; }
+}
+
+/* corner sun: bigger, nudged down/right of the "mw" so none of it is cut off by the screen edge */
+.nav-component .nav-sun { width: 7rem; left: calc(50% + 0.2rem); top: calc(50% + 1rem); }
+@media (max-width: 770px) {
+  .nav-component .nav-sun { width: 9.5rem; left: 50%; top: calc(50% + 1.2rem); }
+}
+
+/* corner sun: back to the clipped-in-the-corner look (same size/position as before), original colors */
+.nav-component .nav-sun { width: 7.5rem; left: 1rem; top: 0.05rem; filter: none; }
+@media (max-width: 770px) {
+  .nav-component .nav-sun { width: 16rem; left: 1.6rem; top: 0.7rem; }
+}
+
+/* desktop + tablet: sun tucked further into the corner (more of it cropped) */
+@media (min-width: 771px) {
+  .nav-component .nav-sun { left: 0.45rem; top: -0.45rem; }
+}
+
+@media (min-width: 771px) {
+  .nav-component .nav-sun { left: 0.75rem; top: -0.25rem; }
+}
+
+/* the "mw" drifts gently, like a cloud */
+@keyframes mw-cloud-float {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(0.18rem, -0.14rem); }
+  50%  { transform: translate(0.05rem, -0.28rem); }
+  75%  { transform: translate(-0.16rem, -0.12rem); }
+  100% { transform: translate(0, 0); }
+}
+.nav-component .nav-logo__mark {
+  animation: mw-cloud-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-component .nav-logo__mark { animation: none; }
+}
+
+/* the "mw" floats straight up and down */
+@keyframes mw-cloud-float {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-0.3rem); }
+  100% { transform: translateY(0); }
+}
+
+/* sun: smaller on phones (still clipped by the corner), tucked further into the corner on desktop */
+@media (max-width: 770px) {
+  .nav-component .nav-sun { width: 12rem; left: 2.2rem; top: 0.9rem; }
+}
+@media (min-width: 771px) {
+  .nav-component .nav-sun { left: 0.3rem; top: -0.55rem; }
+}
+
+/* phones: sun fully on screen (not cropped), sitting a little below and to the right of the corner */
+@media (max-width: 770px) {
+  .nav-component .nav-sun { width: 10.5rem; left: 2.7rem; top: 2.8rem; }
+}
+
+/* phones: the "mw" moves down to sit vertically centered on the sun (sun stays where it was on screen) */
+@media (max-width: 770px) {
+  .nav-component .nav-logo { top: 3.3rem; }
+  .nav-component .nav-sun { top: 1.4rem; }
+}
+
+/* desktop + tablet: sun twice as big and cropped harder by the corner (the "mw" sits inside its disc) */
+@media (min-width: 771px) {
+  .nav-component .nav-sun { width: 15rem; left: -0.3rem; top: -1.15rem; }
+}
