@@ -64,20 +64,28 @@ export default function About() {
         <div>
           <h2>Hi, I’m Mary!</h2>
           <p>
-            <img src={locationIcon} className="about-location-pin" alt="" aria-hidden="true" draggable="false" />
-            <b>Currently based in Charlotte, NC.</b><br />
-            I try to bring empathy, intention, and a little bit of fun to everything I make.
+            <span className="about-location">
+              <img src={locationIcon} className="about-location-pin" alt="" aria-hidden="true" draggable="false" />
+              <b>Currently based in Charlotte, NC.</b>
+            </span><br />
+          </p>
+          <p>
+            At the heart of it, I want to make digital experiences feel a little <b>more human</b>, <b>useful</b>, and <b>enjoyable.</b> 
           </p>
           <p>
             I'm a <b>Product Designer</b> with a background in <b>graphic design, illustration,</b> and <b>front-end development,</b> and I earned my <b>Master's in UX Design</b> from MICA in 2025. One theme has continued to run through my career:<br/> <strong className="about-highlight">staying curious and a love for learning new things!</strong>
           </p>
           <p>
-            At the heart of it, I want to make digital experiences feel a little <b>more human</b>, <b>useful</b>, and <b>enjoyable.</b> Thanks for stopping by. Let's connect!
+            Thanks for stopping by. Let's connect!
           </p>
+          
 </div>
         </div>
 
         </div>
+
+        <h2 className="hobby-heading">Some of my favorite things off the clock:</h2>
+        <HobbyCarousel />
 
         <div className="about-columns">
         <div className="about-experience" id="experience">
@@ -129,8 +137,6 @@ export default function About() {
         </div>
         </div>
 
-        <h2 className="hobby-heading">Some of my favorite things off the clock:</h2>
-        <HobbyCarousel />
 
     </section>
   )

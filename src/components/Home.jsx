@@ -78,7 +78,7 @@ function Home() {
       </div>
       <div className="home-intro">
         <section className="intro reveal" ref={introRef}>
-          Hi, I'm Mary! I enjoy turning creative thinking into something tangible, whether that's a visual identity, a digital experience, or a working product built from scratch. I believe good design should be thoughtful, solve real problems, and have a little fun along the way.
+          Hi, I'm Mary! I enjoy bringing ideas to life through visual design, digital experiences, and working products. I believe the best design is thoughtful, intuitive, and leaves a little room for fun.
         </section>
       </div>
       </div>
