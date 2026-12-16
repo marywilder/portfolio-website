@@ -2,17 +2,48 @@ import React, { useState } from 'react';
 import { PROJECTS, SECTIONS } from '../data/projects';
 import ProjectCard from './ProjectCard';
 import ArtGallery from './ArtGallery';
+import ArchiveFolder from './ArchiveFolder';
 import Lightbox from './Lightbox';
 import Home from './Home';
 
 // One flat grid (two across on wider screens, set in CSS) so projects line up in rows
 // and the divider lines between them fall in the right places.
-function ProjectGrid({ projects, onOpenLightbox }) {
+function ProjectGrid({ projects, onOpenLightbox, stacked = false }) {
+  // archived projects aren't listed one by one: they live inside the folder card, placed
+  // where the first of them would have been
+  const archived = projects.filter(p => p.archive);
+  const [archiveOpen, setArchiveOpen] = useState(false);
+  const toggleArchive = () => {
+    setArchiveOpen(open => !open);
+    document.getElementById('work')?.scrollIntoView({ block: 'start' });
+  };
+  const folder = (
+    <ArchiveFolder key="archive" projects={archived} open={archiveOpen} onToggle={toggleArchive} onOpenLightbox={onOpenLightbox} />
+  );
+  // opened, the folder replaces everything else in the tab
+  if (archiveOpen) return folder;
+  // stacked: two columns that each stack their projects, so a tall project doesn't leave a
+  // gap under its neighbour (the Graphic Design tab has one very tall carousel)
+  if (stacked) {
+    const columns = [projects.filter((_, i) => i % 2 === 0), projects.filter((_, i) => i % 2 === 1)];
+    return (
+      <div className="project-grid project-grid--stacked">
+        {columns.map((column, c) => (
+          <div className="project-grid__stack" key={c}>
+            {column.map(project => (
+              <ProjectCard key={project.id} project={project} onOpenLightbox={onOpenLightbox} />
+            ))}
+          </div>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="project-grid">
-      {projects.map(project => (
-        <ProjectCard key={project.id} project={project} onOpenLightbox={onOpenLightbox} />
-      ))}
+      {projects.map(project => {
+        if (!project.archive) return <ProjectCard key={project.id} project={project} onOpenLightbox={onOpenLightbox} />;
+        return project === archived[0] ? folder : null;
+      })}
     </div>
   );
 }
@@ -75,6 +106,7 @@ export default function Portfolio() {
           <ProjectGrid
             key={activeId}
             projects={visible.filter(p => [].concat(p.section).includes(activeId))}
+            stacked={activeId === 'work'}
             onOpenLightbox={openLightbox}
           />
         )}

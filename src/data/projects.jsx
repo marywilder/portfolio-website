@@ -102,7 +102,7 @@ const bssImages = [
   greaselockad,
   employeethumbnails,
   brooksbanner,
-  { src: brooksemail, type: 'video', alt: 'Brooks email design', imgStyle: { borderRadius: '1.75rem' } },
+  { src: brooksemail, type: 'video', alt: 'Brooks email design', imgStyle: { borderRadius: '1.2rem' } },
 ];
 
 const parkImages = [
@@ -129,9 +129,9 @@ export const drawingCarouselImages = drawingImages;
 // or a list of ids to show it under more than one tab.
 export const SECTIONS = [
   { id: 'case-studies', title: 'UX Design' },
-  { id: 'web', title: 'Creative Web' },
+  { id: 'work', title: 'Graphic Design' },
+  { id: 'web', title: 'Web Development' },
   { id: 'art', title: 'Art' },
-  { id: 'work', title: 'Work Experience' },
 ];
 
 export const PROJECTS = [
@@ -140,8 +140,8 @@ export const PROJECTS = [
     section: ['work', 'web'],
     order: 1,
     title: 'Extravaganza Events',
-    tags: ['Development', 'UX', 'Branding', 'Animation'],
-    media: { type: 'image', src: extravaganza, alt: 'screenshot of extravaganza events site' },
+    tags: ['Development', 'UX', 'Graphic Design', 'Branding', 'Animation'],
+    media: { type: 'image', banner: true, src: extravaganza, alt: 'screenshot of extravaganza events site' },
     description: (
       <p>Full redesign and rebuild for a local events company, focused on rethinking the information architecture, clarifying navigation and calls to action, and improving organic visibility. Built to be easy for the client to maintain going forward.</p>
     ),
@@ -242,9 +242,10 @@ export const PROJECTS = [
   {
     id: 'space-tourism',
     section: 'web',
+    archive: true,
     order: 9,
     title: 'Space Tourism Website',
-    tags: ['Development'],
+    tags: ['Development', 'UX'],
     media: { type: 'image', src: spacewebsite, alt: 'a screenshot of space tourism website' },
     description: (
       <p>Multi-page, mobile-first design, using React Router, Create React App, React Hooks, CSS flexbox and grid, and CSS animations. This was a Frontend Mentor challenge; I was provided with the Figma, then built the site from scratch with no repos or codebase.</p>
@@ -255,9 +256,10 @@ export const PROJECTS = [
   {
     id: 'tic-tac-toe',
     section: 'web',
+    archive: true,
     order: 10,
     title: 'Tic Tac Toe',
-    tags: ['Development'],
+    tags: ['Development', 'UX'],
     media: { type: 'image', src: tictactoe, alt: 'a screenshot of tic tac toe' },
     description: (
       <p>This project was built using React compiled through Vite. I used React Hooks to provide functionality for player names and to dynamically show who's turn it is. I also had a lot of fun with this one, using CSS gradients and creating a grainy effect.</p>
@@ -268,9 +270,10 @@ export const PROJECTS = [
   {
     id: 'todo-list',
     section: 'web',
+    archive: true,
     order: 11,
     title: 'To-Do List App',
-    tags: ['Development', 'Illustration'],
+    tags: ['Development', 'UX', 'Graphic Design', 'Illustration'],
     media: { type: 'image', src: todolist, alt: 'a screenshot of to do list project' },
     description: (
       <p>This project was built using React/React Hooks. Users can enter in a to-do list item, mark it complete, and clear completed to-dos. Again, here, I added a bit of fun with my own personal touch by making it look like an actual piece of paper.</p>
@@ -281,9 +284,10 @@ export const PROJECTS = [
   {
     id: 'weather-app',
     section: 'web',
+    archive: true,
     order: 12,
     title: 'Weather Website',
-    tags: ['Development'],
+    tags: ['Development', 'UX', 'Graphic Design'],
     media: { type: 'image', src: weatherapp, alt: 'a screenshot of the weather app' },
     description: (
       <p>Working with APIs and JSON, I created a vanilla Javascript weather app. This app uses the Google Places API, the Open Weather App API. Users can enter in the name of any city or state. I also illustrated the weather icons and wrote logic that tells the icons to change depending on the weather.</p>
@@ -294,9 +298,10 @@ export const PROJECTS = [
   {
     id: 'doodle-jump',
     section: 'web',
+    archive: true,
     order: 13,
     title: 'Doodle Jump Clone (with added features)',
-    tags: ['Development'],
+    tags: ['Development', 'UX'],
     media: { type: 'image', src: doodlejump, alt: 'a screenshot of a remade doodle jump game' },
     description: (
       <p>Using Vanilla Javascript, I honed my skills with arrays, array methods, scope, setInterval() and more. I also drew some funny extra characters that you can play as rather than the original Doodle.</p>
@@ -346,13 +351,24 @@ export const PROJECTS = [
 
 export { ToolIcons };
 
+// The folder in the Web Design tab that holds the front-end projects (the ones marked
+// `archive: true` above). It's shown as one card styled like the others.
+export const ARCHIVE = {
+  title: 'Front-end project archive',
+  tags: ['Development', 'UX', 'Graphic Design', 'Illustration'],
+  tools: ['html5', 'css3', 'vscode', 'react', 'vite', 'javascript'],
+  description: (
+    <p>I'm very proud I learned front-end development before vibe coding existed! Here are some projects I completed during my Front-end Career Path Certificate from Codecademy.</p>
+  ),
+};
+
 
 // Art tab gallery: the order the pieces appear in, and how many go in each row. Every piece keeps
 // its own proportions (see `ratio`), and rows are grouped so each one fills the width evenly.
 export const ART_ORDER = [
   lennyVideo, appleOrchardAnimation,
-  wolf, mountrainier, treeandcat, grandcanyon,
+  joshuatree, mountrainier, treeandcat, grandcanyon,
   strawberries, yosemite, owls,
-  joshuatree, birdwithbanjo, smokies,
+  wolf, birdwithbanjo, smokies,
 ];
 export const ART_ROWS = [2, 4, 3, 3];

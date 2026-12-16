@@ -2624,7 +2624,7 @@ a.doodle-link {
 
 .project-card__header h2 {
   font-size: 1rem !important;
-  font-weight: 900;
+  font-weight: 700;
   text-align: left;
   margin: 0 0 0.2rem;
 }
@@ -3393,11 +3393,13 @@ a.doodle-link {
     padding: 0 1rem;
   }
 
+  /* each tab is as wide as its own label plus the same padding on both sides, so short
+     ones like "Art" give their room to the long ones; text only wraps if it truly must */
   .work-tab {
-    flex: 1 1 0;
+    flex: 0 1 auto;
     min-width: 0;
     white-space: normal;
-    padding: .6rem .2rem;
+    padding: .6rem .55em;
     letter-spacing: 0;
     line-height: 1.25;
   }
@@ -3405,7 +3407,7 @@ a.doodle-link {
   .work-tab:hover,
   .work-tab--active,
   .work-tab--active:hover {
-    padding: .6rem .2rem;
+    padding: .6rem .55em;
     letter-spacing: 0;
   }
 }
@@ -3415,12 +3417,18 @@ a.doodle-link {
     margin: 0 .8rem 2rem;
   }
 
+  /* the tab row runs the width of the panel's straight top edge, stopping where its rounded
+     corners (2rem) begin; the tabs split any leftover room equally */
   .work-tabs {
-    padding: 0 .8rem;
+    padding: 0 2rem;
   }
 
+  /* the label size follows the screen width so all four tabs stay on one line */
   .work-tab {
-    font-size: 1.2rem;
+    flex: 1 1 auto;
+    text-align: center;
+    font-size: min(1.2rem, 3.1vw);
+    white-space: nowrap;
     border-radius: 1.6rem 1.6rem 0 0;
   }
 
@@ -4912,3 +4920,114 @@ a.doodle-link {
 
 /* highlighted line in the About intro */
 .about-page .about-intro .about-highlight { font-weight: 700; color: var(--dark-blue); font-style: italic; }
+
+/*/////////////////FRONT-END PROJECT ARCHIVE (folder card in Web Design)\\\\\*/
+/* closed: the screenshots sit in rows like the Art tab's (art-gallery / art-row / art-tile) */
+.archive-card__thumbs {
+  padding: 0;
+  margin-bottom: 1rem;
+  animation: none;
+}
+
+.archive-card__thumbs .art-tile {
+  display: block;
+  cursor: inherit;
+  border-radius: 1rem;
+  box-shadow: 0 0.2rem 0.8rem rgba(39, 32, 25, 0.12);
+}
+
+.archive-card:hover .archive-card__thumbs img { transform: scale(1.04); }
+
+.archive-card:focus-visible {
+  outline: 3px solid var(--dark-pink);
+  outline-offset: 4px;
+}
+
+/* open: fills the whole tab, with a way back */
+.archive-open {
+  animation: art-gallery-in 500ms ease both;
+}
+
+.archive-open__back {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  margin: 0 0 1.5rem 1rem;
+  padding: 0.4rem 0.6rem;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--dark-blue);
+  font-family: 'Karla', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: transform 200ms ease;
+}
+
+.archive-open__back:hover { transform: scale(1.06); }
+
+.archive-open__intro {
+  padding: 0 1rem 2rem;
+  max-width: 70rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-open { animation: none; }
+}
+
+/* smaller back arrow on the archive's back button */
+.archive-open__back .carousel__arrow { width: 0.9rem; height: 0.95rem; }
+
+/* a screenshot shown as a full-width banner, same proportions as the UX tab's header images */
+.project-card__media--banner { display: block; }
+.project-card__media--banner img {
+  width: 100%;
+  aspect-ratio: 1798 / 873;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/*/////////////////STACKED PROJECT COLUMNS (Graphic Design tab)\\\\\*/
+.work-panel .project-grid--stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--grid-gap);
+}
+
+.project-grid__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gap, 3rem);
+  min-width: 0;
+}
+
+/* cards in a stack: a line between them, and none of the two-column lines */
+.work-panel .project-grid--stacked .project-card::after { display: none; }
+.work-panel .project-grid--stacked .project-card:nth-child(2)::before { display: block; }
+
+@media (min-width: 771px) {
+  .work-panel .project-grid--stacked {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .work-panel .project-grid--stacked .project-grid__stack { flex: 1 1 0; }
+  /* line between the two columns */
+  .work-panel .project-grid--stacked .project-grid__stack + .project-grid__stack {
+    border-left: 1.5px solid var(--divider, white);
+    padding-left: calc(var(--grid-gap, 3rem) / 2);
+    margin-left: calc(var(--grid-gap, 3rem) / -2);
+  }
+  .work-panel .project-grid--stacked .project-grid__stack:first-child { padding-right: calc(var(--grid-gap, 3rem) / 2); }
+}
+
+/* carousel: one steady height for every slide (no jumping between them). It's capped lower than
+   before on wide screens, where 16rem left a big empty band above and below the pictures. */
+.carousel__viewport { height: min(16rem, 260px); }
+.carousel__slide { max-height: calc(min(16rem, 260px) - 1rem); }

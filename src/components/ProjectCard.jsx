@@ -48,7 +48,7 @@ function ProjectMedia({ media, onOpenLightbox }) {
 
   if (media.type === 'image') {
     return (
-      <div className="project-card__media project-card__media--image">
+      <div className={`project-card__media project-card__media--image${media.banner ? ' project-card__media--banner' : ''}`}>
         <img src={media.src} alt={media.alt} />
       </div>
     );
@@ -145,7 +145,12 @@ export default function ProjectCard({ project, onOpenLightbox }) {
           <div className="project-card__header">
             {!project.minimal && <h2>{project.title}</h2>}
             {!project.minimal && project.subtitle && <h5>{project.subtitle}</h5>}
+          </div>
 
+          <ProjectMedia media={project.media} onOpenLightbox={onOpenLightbox} />
+
+          {/* tags sit below the picture, same as the banner cards in the UX tab */}
+          <div className="project-card__header project-card__header--below">
             <div className="project-card__tags">
               {project.tags.map(tag => (
                 <span
@@ -158,8 +163,6 @@ export default function ProjectCard({ project, onOpenLightbox }) {
               ))}
             </div>
           </div>
-
-          <ProjectMedia media={project.media} onOpenLightbox={onOpenLightbox} />
         </>
       )}
 
