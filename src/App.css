@@ -5334,24 +5334,6 @@ html.intro-lock body { overflow: hidden; }
   .about-page .hobby-carousel { animation: none; }
 }
 
-/* phones: a thin solid strip of the grass's green along the very bottom edge, so the browser's bottom
-   address bar (which takes its color from what sits at the screen edge) is green on every page, not just
-   once the footer has grown in. It's off during the opening storm. */
-@media (max-width: 770px) {
-  .app::after {
-    content: '';
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 6px;
-    background: #1e5710;
-    pointer-events: none;
-    z-index: 4000;
-  }
-  .app--intro::after { display: none; }
-}
-
 /* "Currently based in Charlotte, NC." a step bigger than the paragraph text (the pin scales with it) */
 .about-page .about-intro .about-location { font-size: 1.15em; line-height: 1.5; }
 .about-page .about-intro .about-location b { font-family: 'Karla', sans-serif; font-weight: 500; color: inherit; letter-spacing: 0.05em; }
@@ -5382,4 +5364,22 @@ html.intro-lock body { overflow: hidden; }
 @media (min-width: 771px) {
   .about-page .about-intro,
   .about-page .hobby-heading { padding-left: 6rem; padding-right: 6rem; }
+}
+
+/* phones: a solid dark-green band along the bottom of the screen, sitting exactly where the grass already is
+   (so it can't be seen), so the browser's bottom address bar picks up green on every page. Off during the storm. */
+.bar-tint { display: none; }
+@media (max-width: 770px) {
+  .bar-tint {
+    display: block;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.4rem;
+    background-color: #0e5800; /* the grass's own dark green */
+    pointer-events: none;
+    z-index: 0;
+  }
+  .app--intro .bar-tint { display: none; }
 }
