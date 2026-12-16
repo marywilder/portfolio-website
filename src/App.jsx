@@ -2,11 +2,13 @@
 import {Route, Routes, useLocation } from 'react-router-dom'
 
 import './App.css'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { copyText, EMAIL_ADDRESS } from './utils/copyText'
 import About from './components/About'
 import Navbar from './components/Navbar'
 import Portfolio from './components/Portfolio'
+import Intro from './components/Intro'
+import { intro } from './utils/intro'
 import cloud1 from './assets/cloud1.svg';
 import cloud2 from './assets/cloud2.svg';
 import cloud3 from './assets/cloud3.svg';
@@ -17,6 +19,9 @@ function App() {
   const footerTimer = useRef(null);
   const { pathname } = useLocation();
   const [footerEnd, setFooterEnd] = useState(false);
+  const introActive = useSyncExternalStore(intro.subscribe, intro.isActive);
+  const introRun = useSyncExternalStore(intro.subscribe, intro.getRun);
+  const titleHeld = useSyncExternalStore(intro.subscribe, intro.isTitleHeld);
 
   // On the portfolio page a cropped strip of grass is always pinned to the bottom of the
   // screen (behind the projects); at the very end of the page it grows to the full footer.
@@ -85,7 +90,8 @@ function App() {
   );
 
   return (
-  <div className={`app app--pinned-footer${footerEnd ? ' app--footer-end' : ''}`}>
+  <div className={`app app--pinned-footer${footerEnd ? ' app--footer-end' : ''}${introActive ? ' app--intro' : ''}${titleHeld ? ' app--hold-title' : ''}`}>
+    <Intro key={introRun} />
     <Navbar />
    <div className="pink-gradient"></div>
       <div className="blue-gradient"></div>
@@ -103,7 +109,7 @@ function App() {
 
 
 
-<Routes>
+<Routes key={introRun}>
     <Route path="/portfolio-website/" element={<Portfolio />} />
     <Route path='about' element={<About />} />
     <Route path='projects' element={<Portfolio/>} />

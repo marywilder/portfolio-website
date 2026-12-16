@@ -5,6 +5,7 @@ import sunStill from '../assets/sun-no-face-still.png';
 import sunFace from '../assets/sun-animated.gif';
 import { createPortal } from 'react-dom';
 import { NavLink, useLocation } from 'react-router-dom';
+import { intro } from '../utils/intro';
 import logo from '../assets/mw.svg';
 import hamburgerIcon from '../assets/hamburger.svg';
 import xIcon from '../assets/x.svg';
@@ -32,7 +33,7 @@ function Navbar() {
   const logoRef = useRef(null);
   const sunRef = useRef(null);
 
-  // the faceless sun plays one loop (6.37s), then rests as a still; hovering it plays another loop
+  // the faceless sun plays one loop (SUN_SPIN_MS), then rests as a still (the loop ends on the still's pose, so the swap is seamless); hovering it plays it again
   const reduceMotion = useRef(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [sunPlay, setSunPlay] = useState({ on: !reduceMotion.current, n: 0 });
   const sunPlayTimer = useRef(null);
@@ -82,7 +83,7 @@ function Navbar() {
       if (e.target !== el || e.propertyName !== 'transform') return;
       if (growing) { sunStore.dock(); return; }
       growing = true;                             // behind the "mw" now: grow into place
-      el.style.transition = 'transform 1.4s cubic-bezier(.34, 1.2, .64, 1)';
+      el.style.transition = 'transform 0.7s cubic-bezier(.34, 1.2, .64, 1)';
       el.style.transform = '';
     };
     el.addEventListener('transitionend', done);
@@ -170,13 +171,18 @@ function Navbar() {
     document.getElementById('work')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   };
 
-  // The logo goes home; if you're already there, it glides back to the top.
+  // The logo goes home and plays the opening rainstorm again (the "portfolio" link doesn't).
+  // With reduced motion there's no storm, so if you're already home it just glides to the top.
   const onLogoClick = (e) => {
     closeNavbar();
+    const playing = intro.replay();
+    if (playing) {
+      window.scrollTo(0, 0);
+      return;
+    }
     if (pathname !== '/') return;
     e.preventDefault();
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const contactMenu = (className, style) => (
@@ -271,5 +277,7 @@ function Navbar() {
     </div>
   )
 }
+
+const SUN_SPIN_MS = 3150; // length of sun-no-face.gif (it speeds up the original, then eases out)
 
 export default Navbar

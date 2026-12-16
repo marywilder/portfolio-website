@@ -367,8 +367,8 @@ export const ARCHIVE = {
 // its own proportions (see `ratio`), and rows are grouped so each one fills the width evenly.
 export const ART_ORDER = [
   lennyVideo, appleOrchardAnimation,
-  joshuatree, mountrainier, treeandcat, grandcanyon,
-  strawberries, yosemite, owls,
+  joshuatree, mountrainier, yosemite, grandcanyon,
+  strawberries, treeandcat, owls,
   wolf, birdwithbanjo, smokies,
 ];
 export const ART_ROWS = [2, 4, 3, 3];

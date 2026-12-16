@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { PROJECTS, SECTIONS } from '../data/projects';
 import ProjectCard from './ProjectCard';
 import ArtGallery from './ArtGallery';
@@ -111,6 +112,12 @@ export default function Portfolio() {
           />
         )}
       </div>
+      </div>
+
+      <div className="work-more">
+        <Link to="/about" state={{ scrollTo: 'experience' }} className="resume-link">
+          My Experience <span>➜ </span>
+        </Link>
       </div>
 
       {lightbox && (

@@ -4502,7 +4502,7 @@ a.doodle-link {
 
 /* crop the cloud a bit more; links go back to their original spot (only nudged up while Contact is open, so it still fits) */
 @media (max-width: 770px) {
-  .nav-component { --cloud-crop: 16vw; }
+  .nav-component { --cloud-crop: 13vw; }
   .nav-component .mobile-menu { padding-top: 10rem; }
   .nav-component .mobile-menu .nav-links-mobile { transition: transform 300ms ease; }
   .nav-component .mobile-menu .nav-links-mobile.is-contact-open { transform: translateY(-4.5rem); }
@@ -4818,7 +4818,7 @@ a.doodle-link {
 @media (max-width: 770px) {
   .nav-component .nav-logo { top: 1.9rem; }
   .nav-component .nav-logo__mark { --logo-h: 2.8rem; }
-  .nav-component .mobile-menu { padding-top: 8.5rem; }
+  .nav-component .mobile-menu { padding-top: 7.3rem; }
   /* open Contact keeps the same final spot as before (it just starts 1.5rem higher) */
   .nav-component .mobile-menu .nav-links-mobile.is-contact-open { transform: translateY(-3.3rem); }
 }
@@ -5031,3 +5031,280 @@ a.doodle-link {
    before on wide screens, where 16rem left a big empty band above and below the pictures. */
 .carousel__viewport { height: min(16rem, 260px); }
 .carousel__slide { max-height: calc(min(16rem, 260px) - 1rem); }
+
+/* link below the projects folder, right-aligned, same look as "View my full resume" */
+.work-more {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 2.5rem 1rem;
+  box-sizing: border-box;
+}
+.work-more .resume-link { margin-top: 1rem; }
+@media (max-width: 770px) {
+  .work-more { padding: 0 1.8rem 1rem; }
+}
+
+/* landing spot for the "My Experience" link: stop below the fixed nav bar */
+.about-experience { scroll-margin-top: 7rem; }
+
+/* the arrow matches the one on "View my full resume" (the About page draws it at 4rem) */
+.work-more .resume-link span {
+  font-family: "Cherry Bomb One", serif;
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: .2rem;
+  line-height: 2rem;
+}
+
+/*/////////////////OPENING RAINSTORM (Intro.jsx)\\\\\\\\\\*/
+/* every timing below follows the timeline at the top of Intro.jsx (storm 0-3s, clouds part 3-4.3s,
+   rainbow 3.5-5.6s) */
+
+/* while it plays, everything else holds still (and can't scroll) so its animations start afterwards */
+html.intro-lock,
+html.intro-lock body { overflow: hidden; }
+
+.app--intro > :not(.storm),
+.app--intro > :not(.storm) *,
+.app--intro > :not(.storm) *::before,
+.app--intro > :not(.storm) *::after {
+  animation-play-state: paused !important;
+}
+
+.app--hold-title .title-letter { animation-play-state: paused !important; }
+
+.storm {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 1;
+}
+
+.storm--out {
+  opacity: 0;
+  transition: opacity 450ms ease;
+  pointer-events: none;
+}
+
+/* dark navy-purple, see-through enough to just make out the page behind it */
+.storm__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 8, 42, 0.92);
+  animation: storm-backdrop-clear 1.3s ease 1.2s forwards;
+}
+
+.storm__back,
+.storm__front {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.storm__back--left { animation: storm-part-left 1.5s cubic-bezier(.6, 0, .4, 1) 1.2s forwards; }
+.storm__back--right { animation: storm-part-right 1.5s cubic-bezier(.6, 0, .4, 1) 1.2s forwards; }
+.storm__cloud--light .storm__cloud-img { filter: brightness(0.66) sepia(0.4) hue-rotate(200deg) saturate(1.5); }
+.storm__cloud--mid .storm__cloud-img { filter: brightness(0.56) sepia(0.5) hue-rotate(205deg) saturate(2.2); }
+.storm__cloud--deep .storm__cloud-img { filter: brightness(0.27) sepia(0.5) hue-rotate(208deg) saturate(3.4); }
+.storm__cloud--dark .storm__cloud-img { filter: brightness(0.4) sepia(0.5) hue-rotate(208deg) saturate(3.2); }
+.storm__front--left { animation: storm-part-left 1.3s cubic-bezier(.6, 0, .4, 1) 1.2s forwards; }
+.storm__front--right { animation: storm-part-right 1.3s cubic-bezier(.6, 0, .4, 1) 1.2s forwards; }
+
+.storm__cloud {
+  --s: 1;
+  position: absolute;
+  width: calc(var(--w) * 1vw * var(--s));
+  left: calc(var(--l) * 1vw);
+  top: calc(var(--t, 0) * 1vh);
+}
+.storm__cloud--flip .storm__cloud-img { scale: -1 1; }
+
+.storm__cloud-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: storm-drift var(--drift-dur) ease-in-out var(--drift-delay) infinite alternate;
+}
+
+/* rain: drops start tucked behind a cloud's underside (the cloud's picture is drawn over them) and
+   fall straight down from there; they stop as the clouds begin to open */
+.storm__rainfall {
+  position: absolute;
+  left: 0;
+  top: 62%;
+  width: 100%;
+  height: 130vh;
+  pointer-events: none;
+  animation: storm-rain-stop 600ms ease 1.1s forwards;
+}
+
+.storm__drop {
+  position: absolute;
+  top: 0;
+  height: auto;
+  transform: rotate(4deg);
+  animation-name: storm-drop;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* lightning: a bolt hangs from under a cloud (its top is hidden behind the cloud's picture) and
+   flickers in time with the flash */
+.storm__bolt {
+  position: absolute;
+  top: 58%;
+  height: 42vh;
+  width: auto;
+  opacity: 0;
+  filter: drop-shadow(0 0 1.4rem rgba(255, 184, 0, 0.95)) drop-shadow(0 0 3.5rem rgba(255, 220, 120, 0.7));
+  pointer-events: none;
+}
+.storm__bolt--a { animation: storm-bolt-a 1.2s linear forwards; }
+.storm__bolt--b { height: 36vh; animation: storm-bolt-b 1.2s linear forwards; }
+.storm__bolt--c { height: 40vh; animation: storm-bolt-c 1.2s linear forwards; }
+
+.storm__flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 25%, rgba(235, 225, 255, 0.85), rgba(160, 140, 255, 0.4) 55%, rgba(120, 100, 220, 0) 85%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  animation: storm-flash 1.2s linear forwards;
+}
+
+/* the rainbow draws itself along its arc from the top end down to the bottom end (a moving "head", then the "tail" rubs out behind it),
+   with soft, faded ends. --head / --tail are the angles (0-90deg across the arc) the masks use. */
+@property --head { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --tail { syntax: '<angle>'; inherits: false; initial-value: -16deg; }
+
+.storm__rainbow {
+  --arc-center: 99% 98%;
+  position: absolute;
+  left: 50%;
+  bottom: 8vh;
+  height: 76vh;
+  width: auto;
+  transform: translateX(-50%);
+  opacity: 0;
+  filter: drop-shadow(0 0 1.6rem rgba(255, 255, 255, 0.55));
+  pointer-events: none;
+  -webkit-mask-image:
+    conic-gradient(from 270deg at var(--arc-center), transparent calc(90deg - var(--head)), #000 calc(106deg - var(--head))),
+    conic-gradient(from 270deg at var(--arc-center), #000 calc(74deg - var(--tail)), transparent calc(90deg - var(--tail))),
+    conic-gradient(from 270deg at var(--arc-center), transparent 0deg, #000 12deg, #000 78deg, transparent 90deg);
+  mask-image:
+    conic-gradient(from 270deg at var(--arc-center), transparent calc(90deg - var(--head)), #000 calc(106deg - var(--head))),
+    conic-gradient(from 270deg at var(--arc-center), #000 calc(74deg - var(--tail)), transparent calc(90deg - var(--tail))),
+    conic-gradient(from 270deg at var(--arc-center), transparent 0deg, #000 12deg, #000 78deg, transparent 90deg);
+  -webkit-mask-composite: source-in, source-in;
+  mask-composite: intersect;
+  animation:
+    storm-rainbow-head 1.6s cubic-bezier(.45, .05, .35, 1) 1.6s both,
+    storm-rainbow-tail 1.5s cubic-bezier(.5, 0, .5, 1) 2.35s both,
+    storm-rainbow-fade 2.25s linear 1.6s both;
+}
+
+@keyframes storm-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes storm-rain-stop { to { opacity: 0; } }
+@keyframes storm-backdrop-clear { to { opacity: 0; } }
+@keyframes storm-part-left { to { transform: translateX(-125vw); } }
+@keyframes storm-part-right { to { transform: translateX(125vw); } }
+@keyframes storm-drift {
+  from { transform: translate(-1.2vw, -0.4vh); }
+  to { transform: translate(1.2vw, 0.5vh); }
+}
+@keyframes storm-drop {
+  from { transform: translate(0, 0) rotate(4deg); }
+  to { transform: translate(-3vh, 125vh) rotate(4deg); }
+}
+@keyframes storm-flash {
+  0%, 23.5% { opacity: 0; }
+  24.5% { opacity: 0.9; }
+  27% { opacity: 0.15; }
+  29% { opacity: 0.75; }
+  33%, 57% { opacity: 0; }
+  58.5% { opacity: 0.8; }
+  62%, 89% { opacity: 0; }
+  90.5% { opacity: 1; }
+  95% { opacity: 0.2; }
+  100% { opacity: 0; }
+}
+@keyframes storm-bolt-a {
+  0%, 23.5% { opacity: 0; }
+  24.5% { opacity: 1; } 27% { opacity: 0.25; } 29% { opacity: 1; } 33%, 100% { opacity: 0; }
+}
+@keyframes storm-bolt-b {
+  0%, 57.5% { opacity: 0; }
+  58.5% { opacity: 1; } 61% { opacity: 0.3; } 63% { opacity: 1; } 67%, 100% { opacity: 0; }
+}
+@keyframes storm-bolt-c {
+  0%, 89.5% { opacity: 0; }
+  90.5% { opacity: 1; } 94% { opacity: 0.3; } 96% { opacity: 1; } 100% { opacity: 0; }
+}
+@keyframes storm-rainbow-head { from { --head: 0deg; } to { --head: 110deg; } }
+@keyframes storm-rainbow-tail { from { --tail: -16deg; } to { --tail: 110deg; } }
+/* for browsers that can't animate the masks above, the rainbow still fades in and out */
+@keyframes storm-rainbow-fade { 0% { opacity: 0; } 12%, 85% { opacity: 1; } 100% { opacity: 0; } }
+
+/* phones: the clouds are taller than the screen is wide, so they're drawn bigger and there are fewer drops */
+@media (max-width: 770px) {
+  /* pulled toward the middle of a portrait screen (both across and down) */
+  .storm__cloud {
+    --s: 1.9;
+    left: calc(var(--l) * 0.65vw - 9vw);
+    top: calc(var(--t, 0) * 1vh + 3vh);
+  }
+  .storm__rainbow { width: 125vw; height: auto; bottom: 14vh; }
+  .storm__bolt { height: 32vh; }
+  .storm__bolt--b { height: 28vh; }
+  .storm__bolt--c { height: 32vh; }
+}
+
+/* desktop + tablet: a bigger rainbow that fills more of the screen without reaching the nav (phones keep theirs) */
+@media (min-width: 771px) {
+  /* its top edge stops a little below the nav links */
+  .storm__rainbow { height: calc(100vh - 3vh - 5rem); bottom: 3vh; }
+}
+
+/* ===== about page load-in: each piece fades up and settles with a small spring, one after the other
+   (the same feel as the "let's connect!" letters), instead of dropping in from above ===== */
+.about-page div:nth-of-type(n) { animation: none; }
+.about-page .about-profile > img,
+.about-page .about-profile h2,
+.about-page .about-profile p,
+.about-page .about-columns > .about-experience,
+.about-page .about-side > .about-experience,
+.about-page .about-side > .resume-row,
+.about-page .hobby-heading,
+.about-page .hobby-carousel {
+  animation: about-in 750ms cubic-bezier(.34, 1.4, .64, 1) backwards;
+  animation-delay: calc(var(--n, 0) * 110ms);
+}
+.about-page .about-profile > img { --n: 0; }
+.about-page .about-profile h2 { --n: 1; }
+.about-page .about-profile p:nth-of-type(1) { --n: 2; }
+.about-page .about-profile p:nth-of-type(2) { --n: 3; }
+.about-page .about-profile p:nth-of-type(3) { --n: 4; }
+.about-page .about-columns > .about-experience { --n: 5; }
+.about-page .about-side > .about-experience { --n: 6; }
+.about-page .about-side > .resume-row { --n: 7; }
+.about-page .hobby-heading { --n: 8; }
+.about-page .hobby-carousel { --n: 9; }
+@keyframes about-in {
+  from { opacity: 0; transform: translateY(1.2rem) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-page .about-profile > img,
+  .about-page .about-profile h2,
+  .about-page .about-profile p,
+  .about-page .about-columns > .about-experience,
+  .about-page .about-side > .about-experience,
+  .about-page .about-side > .resume-row,
+  .about-page .hobby-heading,
+  .about-page .hobby-carousel { animation: none; }
+}

@@ -9,17 +9,17 @@ import hiking from '../assets/hiking.gif';
 
 const SLIDES = [
   { src: running, text: 'Running!', animated: true },
-  { src: lennyDrawings, text: 'Making art that revolves around my cat', animated: true },
+  { src: lennyDrawings, text: 'Drawing/painting my cat Lenny', animated: true },
+  { src: hiking, text: 'Hiking', animated: true },
   { src: movies, text: 'Going to the movies :)' },
   { src: rollerblading, text: 'Rollerblading <3', animated: true },
-  { src: nostalgia, text: 'Chasing my childhood nostalgia' },
+  { src: nostalgia, text: 'Chasing childhood nostalgia' },
   { src: fiberArt, text: 'Rug Tufting! Fiber Art!', animated: true },
-  { src: hiking, text: 'Hiking', animated: true },
 ];
 
 // The picture is a circle centered at (360, 400) in a 720 x 740 box; the caption rides an
 // arc just outside the top of it. Every caption uses the same size, picked so the longest one
-// ("Making art that revolves around my cat") still fits comfortably on the arc.
+// ("Drawing/painting my cat Lenny") still fits comfortably on the arc.
 const CAPTION_SIZE = 50;
 
 // Every GIF flips frames on the same 3-second beat, so if they all start together they all flip
@@ -27,6 +27,12 @@ const CAPTION_SIZE = 50;
 // its source until its turn, and the turns are spread evenly across the 3 seconds (and ordered
 // so neighbors differ the most).
 const BEAT_MS = 3000;
+
+// The row drifts along by itself, very slowly (px per second); it stops while someone is
+// dragging, swiping or using the keys and picks up again shortly after, and it doesn't move at
+// all for visitors who've asked for reduced motion.
+const DRIFT_PX_PER_S = 14;
+const RESUME_AFTER_MS = 2500;
 const startDelay = (index, copy) =>
   (((index * 3) % SLIDES.length) * (BEAT_MS / SLIDES.length) + copy * 140) % BEAT_MS;
 
@@ -88,6 +94,36 @@ export default function HobbyCarousel() {
 
   useEffect(() => () => cancelAnimationFrame(drag.current?.frame), []);
 
+  // the slow drift
+  const holdUntil = useRef(0);
+  const draggingRef = useRef(false);
+  draggingRef.current = dragging;
+  const hold = (ms = RESUME_AFTER_MS) => { holdUntil.current = performance.now() + ms; };
+  useEffect(() => {
+    const el = scroller.current;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let visible = true;
+    const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+    io.observe(el);
+    let frame;
+    let last = performance.now();
+    let pos = null; // kept as a decimal, since scrollLeft itself can round
+    const tick = (now) => {
+      const dt = Math.min(now - last, 100);
+      last = now;
+      if (visible && !document.hidden && !draggingRef.current && now > holdUntil.current) {
+        if (pos === null || Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft;
+        pos += (DRIFT_PX_PER_S * dt) / 1000;
+        el.scrollLeft = pos;
+      } else {
+        pos = null;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(frame); io.disconnect(); };
+  }, []);
+
   const onPointerDown = (e) => {
     if (e.pointerType === 'touch' || e.button !== 0) return;
     cancelAnimationFrame(drag.current?.frame);
@@ -110,6 +146,7 @@ export default function HobbyCarousel() {
     const d = drag.current;
     if (!d) return;
     setDragging(false);
+    hold();
     let v = performance.now() - d.lastT > 80 ? 0 : d.v; // a held-still release shouldn't fling
     const glide = () => {
       scroller.current.scrollLeft -= v * 16;
@@ -123,6 +160,7 @@ export default function HobbyCarousel() {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!step) return;
     e.preventDefault();
+    hold();
     scroller.current.scrollBy({ left: step * 200, behavior: 'smooth' });
   };
 
@@ -139,6 +177,9 @@ export default function HobbyCarousel() {
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
+      onTouchStart={() => hold(60000)}
+      onTouchEnd={() => hold()}
+      onWheel={() => hold()}
       onKeyDown={onKeyDown}
     >
       <div className="hobby-carousel__track">

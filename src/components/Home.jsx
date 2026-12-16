@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { sunStore } from '../utils/sunStore';
+import { intro } from '../utils/intro';
 import location from '../assets/location.svg';
 import useReveal from '../utils/useReveal';
 import sunAnimated from '../assets/sun-animated.gif';
@@ -7,13 +8,16 @@ import mastersCloud from '../assets/masterscloud.png';
 import sunStill from '../assets/sun-still.png';
 
 // the face sun waits a moment in the hero, then flies up behind the nav logo
-const SUN_LOOP_MS = 2800;
+const SUN_LOOP_MS = 800;
 
 function Home() {
   const sun = useSyncExternalStore(sunStore.subscribe, sunStore.getSnapshot);
   const sunRef = useRef(null);
   const timerRef = useRef(null);
+  // the sun's GIF and flight wait for the opening storm to clear (then the GIF is re-mounted so it starts from its first frame)
+  const introActive = useSyncExternalStore(intro.subscribe, intro.isActive);
   const startTimer = () => {
+    if (intro.isActive()) return;
     clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
       const el = sunRef.current;
@@ -26,10 +30,11 @@ function Home() {
   useEffect(() => {
     // reduced motion: no flight, the sun just rests behind the logo
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) sunStore.dock();
+    if (introActive) return undefined;
     // a cached GIF can finish loading before React attaches onLoad
     if (sunRef.current?.complete && sunRef.current.naturalWidth) startTimer();
     return () => clearTimeout(timerRef.current);
-  }, []);
+  }, [introActive]);
   const detailsRef = useReveal();
   const introRef = useReveal();
   return (
@@ -41,7 +46,7 @@ function Home() {
           {/* animated sun; visitors who've asked for reduced motion get the still one */}
           <picture>
             <source srcSet={sunStill} media="(prefers-reduced-motion: reduce)" />
-            <img ref={sunRef} className="home__sun" src={sunAnimated} alt="" aria-hidden="true" draggable="false" onLoad={startTimer} />
+            <img key={introActive ? 'waiting' : 'playing'} ref={sunRef} className="home__sun" src={sunAnimated} alt="" aria-hidden="true" draggable="false" onLoad={startTimer} />
           </picture>
         </div>
         <div className="title">

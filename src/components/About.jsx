@@ -1,4 +1,5 @@
-import React, { Fragment } from 'react'
+import React, { Fragment, useEffect } from 'react'
+import { useLocation } from 'react-router-dom';
 import hello from '../assets/profile_pic.png';
 import HobbyCarousel from './HobbyCarousel';
 import belkLogo from '../assets/belk-logo.svg';
@@ -27,6 +28,18 @@ const SCHOOLS = [
 ]
 
 export default function About() {
+  const { state } = useLocation();
+
+  // arriving from the "My Experience" link on the portfolio page: jump to that section. The
+  // app scrolls to the top on every page change, so this waits a beat to run after it.
+  useEffect(() => {
+    if (state?.scrollTo !== 'experience') return undefined;
+    const timer = setTimeout(() => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('experience')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }, 120);
+    return () => clearTimeout(timer);
+  }, [state]);
 
   return (
     <section className="about-page">
@@ -67,7 +80,7 @@ export default function About() {
         </div>
 
         <div className="about-columns">
-        <div className="about-experience">
+        <div className="about-experience" id="experience">
           <h2 className="experience-heading">Experience</h2>
           <ul className="experience-list">
             {JOBS.map((job) => (
