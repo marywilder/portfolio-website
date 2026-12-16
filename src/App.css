@@ -5092,8 +5092,16 @@ html.intro-lock body { overflow: hidden; }
 .storm__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(13, 8, 42, 0.92);
+  background: rgba(9, 5, 30, 0.93);
   animation: storm-backdrop-clear 1.3s ease 1.2s forwards;
+}
+/* the same grain as the site's background, kept faint so it stays dark */
+.storm__backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(./assets/noise.svg);
+  opacity: 0.2;
 }
 
 .storm__back,
