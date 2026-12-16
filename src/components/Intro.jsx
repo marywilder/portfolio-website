@@ -118,6 +118,9 @@ function Cloud({ cloud, i, drift }) {
         />
       ))}
       <img className="storm__cloud-img" src={cloud.src} alt="" draggable="false" />
+      {cloud.tone === 'deep' && (
+        <span className="storm__cloud-grain" style={{ '--cloud-shape': `url(${cloud.src})` }} aria-hidden="true" />
+      )}
     </div>
   );
 }

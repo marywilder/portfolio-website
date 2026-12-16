@@ -5115,7 +5115,7 @@ html.intro-lock body { overflow: hidden; }
 .storm__back--right { animation: storm-part-right 1.5s cubic-bezier(.6, 0, .4, 1) 1.2s forwards; }
 .storm__cloud--light .storm__cloud-img { filter: brightness(0.66) sepia(0.4) hue-rotate(200deg) saturate(1.5); }
 .storm__cloud--mid .storm__cloud-img { filter: brightness(0.56) sepia(0.5) hue-rotate(205deg) saturate(2.2); }
-.storm__cloud--deep .storm__cloud-img { filter: brightness(0.27) sepia(0.5) hue-rotate(208deg) saturate(3.4); }
+.storm__cloud--deep .storm__cloud-img { filter: brightness(0.23) sepia(0.5) hue-rotate(208deg) saturate(3.4); }
 .storm__cloud--dark .storm__cloud-img { filter: brightness(0.4) sepia(0.5) hue-rotate(208deg) saturate(3.2); }
 .storm__front--left { animation: storm-part-left 1.3s cubic-bezier(.6, 0, .4, 1) 1.2s forwards; }
 .storm__front--right { animation: storm-part-right 1.3s cubic-bezier(.6, 0, .4, 1) 1.2s forwards; }
@@ -5136,6 +5136,22 @@ html.intro-lock body { overflow: hidden; }
   height: auto;
   animation: storm-drift var(--drift-dur) ease-in-out var(--drift-delay) infinite alternate;
 }
+
+/* the big back clouds get the site's grain, clipped to the cloud's own shape (it drifts with the cloud) */
+.storm__cloud-grain {
+  position: absolute;
+  inset: 0;
+  background: url(./assets/noise.svg);
+  opacity: 0.55;
+  mix-blend-mode: overlay;
+  -webkit-mask-image: var(--cloud-shape);
+  mask-image: var(--cloud-shape);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  pointer-events: none;
+  animation: storm-drift var(--drift-dur) ease-in-out var(--drift-delay) infinite alternate;
+}
+.storm__cloud--flip .storm__cloud-grain { scale: -1 1; }
 
 /* rain: drops start tucked behind a cloud's underside (the cloud's picture is drawn over them) and
    fall straight down from there; they stop as the clouds begin to open */
@@ -5315,4 +5331,22 @@ html.intro-lock body { overflow: hidden; }
   .about-page .about-side > .resume-row,
   .about-page .hobby-heading,
   .about-page .hobby-carousel { animation: none; }
+}
+
+/* phones: a thin solid strip of the grass's green along the very bottom edge, so the browser's bottom
+   address bar (which takes its color from what sits at the screen edge) is green on every page, not just
+   once the footer has grown in. It's off during the opening storm. */
+@media (max-width: 770px) {
+  .app::after {
+    content: '';
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    background: #1e5710;
+    pointer-events: none;
+    z-index: 4000;
+  }
+  .app--intro::after { display: none; }
 }
