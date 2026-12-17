@@ -1,6 +1,10 @@
 import React, { Fragment, useEffect } from 'react'
 import { useLocation } from 'react-router-dom';
-import hello from '../assets/profile_pic.png';
+import profilePic from '../assets/mary-wilder-profile-pic.svg';
+import blueFlower from '../assets/blue flower.svg';
+import pinkFlower from '../assets/pink flower.svg';
+import yellowFlower from '../assets/yellow flower.svg';
+import { HELLO, IM_MARY } from './badgeLetters';
 import HobbyCarousel from './HobbyCarousel';
 import belkLogo from '../assets/belk-logo.svg';
 import extravaganzaLogo from '../assets/extravaganza-logo.svg';
@@ -26,6 +30,22 @@ const SCHOOLS = [
   { logo: ohioLogo, width: 5.5, role: "Bachelor's in Communication Studies", company: 'Ohio University', dates: '2015 – 2019' },
   { logo: codecademyLogo, width: 6.5, heading: 'Certifications', role: 'Front-End Engineering Career Path Certificate', company: 'Codecademy', dates: '2023' },
 ]
+
+// The intro sentence, split into words so they can arrive one after another; [word] = a highlighted word
+const INTRO = [
+  'I', 'believe', 'that', 'making', 'digital', 'experiences', ['useful', 'blue'], 'goes', 'hand-in-hand', 'with', 'making', 'them', ['enjoyable', 'pink'], '.',
+];
+
+// One word of the badge's lettering ("Hello!" / "I'm Mary"): every letter is its own path so they can pop in one by one
+function Lettering({ data, className, start }) {
+  return (
+    <svg className={`about-badge__lettering ${className}`} viewBox={`0 0 ${data.w} ${data.h}`} aria-hidden="true">
+      {data.paths.map((d, i) => (
+        <path key={i} d={d} fill="#2D1F16" className="about-badge__letter" style={{ '--d': `${start + i * 75}ms` }} />
+      ))}
+    </svg>
+  );
+}
 
 export default function About() {
   const { state } = useLocation();
@@ -54,38 +74,46 @@ export default function About() {
          <span className="e-about">e</span>
          </h1>
          */}
-         <br></br>
-
-        <div className="about-intro">
-        <h2>
-</h2>
-<div className="about-profile">
-        <img src={hello} className="profile-pic1"alt="headshot of Mary cropped in a circle, with the word 'hello!' and illustrated flowers bordering the top of the image."/>
-        <div>
-          <h2>Hi, I’m Mary!</h2>
-          <p>
-            <span className="about-location">
-              <img src={locationIcon} className="about-location-pin" alt="" aria-hidden="true" draggable="false" />
-              <b>Currently based in Charlotte, NC.</b>
-            </span><br />
+         <div className="about-hero">
+          <div className="about-badge" role="img" aria-label="Mary's headshot, framed by flowers and the words: Hello! I'm Mary">
+            <img className="about-badge__pic" src={profilePic} alt="" draggable="false" />
+            <Lettering data={HELLO} className="about-badge__hello" start={350} />
+            <img className="about-badge__flower about-badge__flower--blue" src={blueFlower} alt="" draggable="false" style={{ '--d': '900ms' }} />
+            <img className="about-badge__flower about-badge__flower--pink" src={pinkFlower} alt="" draggable="false" style={{ '--d': '1100ms' }} />
+            <img className="about-badge__flower about-badge__flower--yellow" src={yellowFlower} alt="" draggable="false" style={{ '--d': '1300ms' }} />
+            <Lettering data={IM_MARY} className="about-badge__mary" start={1450} />
+          </div>
+          <p className="about-hero__text">
+            {INTRO.map((w, i) => {
+              const [word, tone] = Array.isArray(w) ? w : [w, null];
+              const cls = `about-hero__word${tone ? ` about-hero__word--${tone}` : ''}`;
+              return (
+                <Fragment key={i}>
+                  {i > 0 && word !== '.' && ' '}
+                  <span className={cls} style={{ '--d': `${2300 + i * 55}ms` }}>{word}</span>
+                </Fragment>
+              );
+            })}
           </p>
-          <p>
-            At the heart of it, I want to make digital experiences feel a little <b>more human</b>, <b>useful</b>, and <b>enjoyable.</b> 
-          </p>
-          <p>
-            I'm a <b>Product Designer</b> with a background in <b>graphic design, illustration,</b> and <b>front-end development,</b> and I earned my <b>Master's in UX Design</b> from MICA in 2025. One theme has continued to run through my career:<br/> <strong className="about-highlight">staying curious and a love for learning new things!</strong>
-          </p>
-          <p>
-            Thanks for stopping by. Let's connect!
-          </p>
-          
-</div>
-        </div>
-
         </div>
 
         <h2 className="hobby-heading">Some of my favorite things off the clock:</h2>
         <HobbyCarousel />
+
+        <div className="about-bio">
+          <p>
+            I'm a <strong>Product Designer</strong> with a background in <span className="bio-blue">graphic design</span>, <span className="bio-blue">illustration</span>, and <span className="bio-blue">front-end development</span>, and I earned my <span className="bio-pink">Master's in UX Design from MICA in 2025</span><span className="bio-blue">.</span>
+          </p>
+          <p>
+            One theme has continued to run through my career:<br />
+            <em className="bio-green">staying curious and a love for learning new things.</em>
+          </p>
+          <p className="bio-location">
+            <img src={locationIcon} className="bio-location__pin" alt="" aria-hidden="true" draggable="false" />
+            <span>Currently based in Charlotte, NC.</span>
+          </p>
+          <p>Thanks for stopping by!</p>
+        </div>
 
         <div className="about-columns">
         <div className="about-experience" id="experience">
