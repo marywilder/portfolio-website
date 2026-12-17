@@ -93,7 +93,6 @@ function App() {
   <div className={`app app--pinned-footer${footerEnd ? ' app--footer-end' : ''}${introActive ? ' app--intro' : ''}${titleHeld ? ' app--hold-title' : ''}`}>
     <Intro key={introRun} />
     <div className="bar-tint" aria-hidden="true"></div>
-    <div className="top-tint" aria-hidden="true"></div>
     <Navbar />
    <div className="pink-gradient"></div>
       <div className="blue-gradient"></div>
