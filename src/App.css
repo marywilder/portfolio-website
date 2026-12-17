@@ -5414,7 +5414,13 @@ html.intro-lock body { overflow: hidden; }
   height: calc(493 * var(--u));
 }
 .about-badge > * { position: absolute; display: block; }
-.about-badge__pic { left: calc(45 * var(--u)); top: calc(109 * var(--u)); width: calc(329 * var(--u)); height: calc(329 * var(--u)); }
+.about-badge__pic { left: calc(45 * var(--u)); top: calc(109 * var(--u)); width: calc(329 * var(--u)); height: calc(329 * var(--u)); 
+  border-radius: 50%;
+  /* the photo (a light JPEG instead of the old 600KB SVG) with the same soft purple tint the SVG had */
+  background-image: linear-gradient(38deg, rgba(151, 71, 255, 0.15) 35%, rgba(151, 71, 255, 0) 85%), var(--photo);
+  background-blend-mode: multiply, normal;
+  background-size: 100% 100%;
+}
 .about-badge__hello { left: calc(110 * var(--u)); top: calc(65 * var(--u)); width: calc(192 * var(--u)); height: auto; overflow: visible; }
 .about-badge__mary { left: calc(66 * var(--u)); top: calc(402 * var(--u)); width: calc(282 * var(--u)); height: auto; overflow: visible; }
 .about-badge__flower--blue { left: 0; top: calc(109 * var(--u)); width: calc(102 * var(--u)); height: auto; }

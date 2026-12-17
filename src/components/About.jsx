@@ -1,6 +1,6 @@
 import React, { Fragment, useEffect } from 'react'
 import { useLocation } from 'react-router-dom';
-import profilePic from '../assets/mary-wilder-profile-pic.svg';
+import profilePic from '../assets/mary-wilder-profile-pic.jpg';
 import blueFlower from '../assets/blue flower.svg';
 import pinkFlower from '../assets/pink flower.svg';
 import yellowFlower from '../assets/yellow flower.svg';
@@ -76,7 +76,7 @@ export default function About() {
          */}
          <div className="about-hero">
           <div className="about-badge" role="img" aria-label="Mary's headshot, framed by flowers and the words: Hello! I'm Mary">
-            <img className="about-badge__pic" src={profilePic} alt="" draggable="false" />
+            <span className="about-badge__pic" style={{ '--photo': `url(${profilePic})` }} />
             <Lettering data={HELLO} className="about-badge__hello" start={350} />
             <img className="about-badge__flower about-badge__flower--blue" src={blueFlower} alt="" draggable="false" style={{ '--d': '900ms' }} />
             <img className="about-badge__flower about-badge__flower--pink" src={pinkFlower} alt="" draggable="false" style={{ '--d': '1100ms' }} />
