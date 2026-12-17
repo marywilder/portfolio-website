@@ -23,6 +23,7 @@ function shouldPlay() {
 
 let active = typeof window !== 'undefined' && shouldPlay();
 let titleHeld = active; // the name's typing starts a little after the rest of the page
+let barsDark = active; // the phone browser's top/bottom bars go dark with the storm, then fade back before it parts
 let run = 0; // bumped on every replay so the page can start over
 const listeners = new Set();
 
@@ -30,14 +31,22 @@ export const intro = {
   isActive: () => active,
   getRun: () => run,
   isTitleHeld: () => titleHeld,
+  isBarsDark: () => barsDark,
   subscribe(cb) {
     listeners.add(cb);
     return () => listeners.delete(cb);
+  },
+  // lets the browser bars start fading back to the page colors (just before the clouds part)
+  lightenBars() {
+    if (!barsDark) return;
+    barsDark = false;
+    listeners.forEach(cb => cb());
   },
   // starts everything on the page except the name (see releaseTitle)
   finish() {
     if (!active) return;
     active = false;
+    barsDark = false;
     try { window.sessionStorage.setItem(KEY, '1'); } catch { /* private mode: just replay next time */ }
     listeners.forEach(cb => cb());
   },
@@ -53,6 +62,7 @@ export const intro = {
     if (reducedMotion()) return false;
     active = true;
     titleHeld = true;
+    barsDark = true;
     run += 1;
     listeners.forEach(cb => cb());
     return true;

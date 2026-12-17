@@ -5385,8 +5385,10 @@ html.intro-lock body { overflow: hidden; }
     background-color: #0e5800; /* the grass's own dark green */
     pointer-events: none;
     z-index: 9000;
+    transition: background-color 600ms ease;
   }
+  html { transition: background-color 600ms ease; }
   /* while the opening storm plays, both bars go dark like the storm (App.jsx puts a class on <html> and the strip) */
   .bar-tint.tint--storm { background-color: #0b0720; }
-  html.tint-storm { background: #0b0720; }
+  html.tint-storm { background-color: #0b0720; }
 }

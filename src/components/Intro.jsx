@@ -21,6 +21,7 @@ import rainbow from '../assets/rainbow.svg';
 //   3600      the rest of the page starts (the text, cards, sun) as the rainbow begins
 //   4900      "mary wilder" types in just as the rainbow finishes drawing and its tail rubs out
 //   5700      the overlay's last traces fade out
+const BARS_MS = 600; // the phone browser's bars start fading back (they take ~0.6s, so they're done as the clouds part)
 const RELEASE_MS = 1800;
 const TITLE_MS = 3100;
 const FINISH_MS = 3900;
@@ -158,10 +159,11 @@ export default function Intro() {
   // schedule the end; the page's animations start in two steps
   useEffect(() => {
     if (phase !== 'storm') return undefined;
+    const bars = setTimeout(() => intro.lightenBars(), BARS_MS);
     const release = setTimeout(() => intro.finish(), RELEASE_MS);
     const title = setTimeout(() => intro.releaseTitle(), TITLE_MS);
     const end = setTimeout(() => setPhase('out'), FINISH_MS);
-    return () => { clearTimeout(release); clearTimeout(title); clearTimeout(end); };
+    return () => { clearTimeout(bars); clearTimeout(release); clearTimeout(title); clearTimeout(end); };
   }, [phase]);
 
   // last fade (a skip lands here too, and releases the page right away)

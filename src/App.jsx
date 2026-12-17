@@ -23,6 +23,7 @@ function App() {
   const introActive = useSyncExternalStore(intro.subscribe, intro.isActive);
   const introRun = useSyncExternalStore(intro.subscribe, intro.getRun);
   const titleHeld = useSyncExternalStore(intro.subscribe, intro.isTitleHeld);
+  const barsDark = useSyncExternalStore(intro.subscribe, intro.isBarsDark);
 
   // On the portfolio page a cropped strip of grass is always pinned to the bottom of the
   // screen (behind the projects); at the very end of the page it grows to the full footer.
@@ -85,9 +86,9 @@ function App() {
   // live in a separate fixed layer in front of them so they're never covered by a card.
   // while the opening storm plays, <html>'s own background goes dark too (iOS colors its top bar from it)
   useEffect(() => {
-    document.documentElement.classList.toggle('tint-storm', introActive);
+    document.documentElement.classList.toggle('tint-storm', barsDark);
     return () => document.documentElement.classList.remove('tint-storm');
-  }, [introActive]);
+  }, [barsDark]);
 
   const footerContent = (
     <>
@@ -133,7 +134,7 @@ function App() {
       the bottom bar from it (see .bar-tint in App.css) */}
   {createPortal(
     <>
-      <div className={`bar-tint${introActive ? ' tint--storm' : ''}`} aria-hidden="true"></div>
+      <div className={`bar-tint${barsDark ? ' tint--storm' : ''}`} aria-hidden="true"></div>
     </>,
     document.body
   )}
