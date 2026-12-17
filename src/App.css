@@ -5377,14 +5377,13 @@ html.intro-lock body { overflow: hidden; }
     display: block;
     position: fixed;
     left: 0;
-    bottom: 0;
+    bottom: -8px;
     width: 100%;
-    height: 1.4rem;
+    height: 12px;
     background-color: #0e5800; /* the grass's own dark green */
     pointer-events: none;
-    z-index: 0;
+    z-index: 9000;
   }
-  .app--intro .bar-tint { display: none; }
 }
 
 /* phones: the browser's bottom address bar shows whatever lies past the bottom of the page behind it, which was
@@ -5424,5 +5423,4 @@ html.intro-lock body { overflow: hidden; }
     pointer-events: none;
     z-index: 9000;
   }
-  .app--intro .top-tint { display: none; }
 }
