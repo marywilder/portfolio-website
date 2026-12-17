@@ -139,14 +139,16 @@ function Navbar() {
     const onKey = (e) => { if (e.key === 'Escape') close(); };
     document.addEventListener('mousedown', onClick);
     document.addEventListener('keydown', onKey);
-    window.addEventListener('scroll', close, true);
+    // only the page itself scrolling closes the menu (the about-page carousel drifts on its own and also fires scroll events)
+    const onScroll = (e) => { if (e.target === document || e.target === window) close(); };
+    window.addEventListener('scroll', onScroll, true);
     const startWidth = window.innerWidth;
     const onResize = () => { if (window.innerWidth !== startWidth) close(); };
     window.addEventListener('resize', onResize);
     return () => {
       document.removeEventListener('mousedown', onClick);
       document.removeEventListener('keydown', onKey);
-      window.removeEventListener('scroll', close, true);
+      window.removeEventListener('scroll', onScroll, true);
       window.removeEventListener('resize', onResize);
     };
   }, [contactOpen]);
