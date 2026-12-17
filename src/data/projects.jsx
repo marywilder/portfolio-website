@@ -106,11 +106,11 @@ const bssImages = [
 ];
 
 const parkImages = [
-  { src: mountrainier, ratio: 364 / 544, alt: 'illustrated poster of mount rainier national park' },
-  { src: grandcanyon, ratio: 364 / 544, alt: 'illustrated poster of grand canyon national park' },
-  { src: yosemite, ratio: 364 / 544, alt: 'illustrated poster of yosemite national park' },
-  { src: joshuatree, ratio: 364 / 544, alt: 'illustrated poster of joshua tree national park' },
-  { src: smokies, ratio: 364 / 544, alt: 'illustrated poster of great smokey mountains national park' },
+  { src: mountrainier, ratio: 358 / 538, alt: 'illustrated poster of mount rainier national park' },
+  { src: grandcanyon, ratio: 358 / 538, alt: 'illustrated poster of grand canyon national park' },
+  { src: yosemite, ratio: 358 / 538, alt: 'illustrated poster of yosemite national park' },
+  { src: joshuatree, ratio: 358 / 538, alt: 'illustrated poster of joshua tree national park' },
+  { src: smokies, ratio: 358 / 538, alt: 'illustrated poster of great smokey mountains national park' },
 ];
 
 const drawingImages = [
@@ -238,6 +238,15 @@ export const PROJECTS = [
       <p>At Paper Skyscraper, my job was to grow and develop our Shopify website. In addition to improving the UX & KPIs, I designed many marketing materials - digital and physical.</p>
     ),
     tools: ['photoshop', 'indesign', 'illustrator'],
+  },
+  {
+    id: 'national-parks-posters',
+    section: 'work',
+    order: 8.5,
+    title: 'National Parks Posters',
+    tags: ['Graphic Design', 'Illustration'],
+    media: { type: 'carousel', images: parkImages, altPrefix: 'National park poster', lightbox: true },
+    tools: ['illustrator', 'procreate'],
   },
   {
     id: 'space-tourism',

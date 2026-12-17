@@ -84,10 +84,10 @@ function ProjectMedia({ media, onOpenLightbox }) {
   }
 
   if (media.type === 'carousel') {
-    // carousel lightbox deactivated for now, revisit later
+    // clicking the centered picture opens it large, but only for carousels that opt in
     return (
       <div className="project-card__media project-card__media--carousel">
-        <Carousel images={media.images} altPrefix={media.altPrefix} />
+        <Carousel images={media.images} altPrefix={media.altPrefix} onSlideClick={media.lightbox ? onOpenLightbox : undefined} />
       </div>
     );
   }
