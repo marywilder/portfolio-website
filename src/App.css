@@ -5369,46 +5369,24 @@ html.intro-lock body { overflow: hidden; }
   .about-page .hobby-heading { padding-left: 6rem; padding-right: 6rem; }
 }
 
-/* phones: iOS Safari colors its top and bottom bars from a solid, full-width, fixed strip touching that edge of the
-   screen (the highest z-index wins). Each strip is 12px tall with 8px of it past the screen edge, so only a sliver
-   shows. The strips' elements live directly under <body> (see App.jsx). */
-.top-tint,
+/* phones, iOS Safari: the TOP bar takes the page's own background color (the sky blue, set on <html> above), but the
+   BOTTOM bar takes its color from a solid, full-width, fixed strip touching the bottom edge of the screen (the
+   highest z-index wins). So: a strip in the grass's dark green, 12px tall with 8px of it past the screen edge, so
+   only a sliver shows. Its element lives directly under <body> (see App.jsx). */
 .bar-tint { display: none; }
 @media (max-width: 770px) {
-  .top-tint,
   .bar-tint {
     display: block;
     position: fixed;
     left: 0;
+    bottom: -8px;
     width: 100%;
     height: 12px;
+    background-color: #0e5800; /* the grass's own dark green */
     pointer-events: none;
     z-index: 9000;
   }
-  .top-tint { top: -8px; background-color: #b0d9ff; }
-  .bar-tint { bottom: -8px; background-color: #0e5800; } /* the grass's own dark green */
-  /* while the opening storm plays, both bars follow its dark navy-purple */
-  .top-tint.tint--storm,
+  /* while the opening storm plays, both bars go dark like the storm (App.jsx puts a class on <html> and the strip) */
   .bar-tint.tint--storm { background-color: #0b0720; }
-}
-
-/* phones: the browser's bottom address bar shows whatever lies past the bottom of the page behind it, which was
-   the sky. So the page's own background is the grass's dark green, and the sky (same color + grain) is drawn on
-   a fixed layer over it that fills the screen. Visually nothing changes; the area under the bar is green. */
-@media (max-width: 770px) {
-  html { background: #0e5800; }
-  html::before {
-    content: '';
-    position: fixed;
-    /* reaches well above the screen, so the browser's top bar has sky (not the green below) behind it */
-    left: 0;
-    right: 0;
-    top: -50vh;
-    bottom: 0;
-    z-index: -1;
-    background: #b0d9ff url(./assets/noise.svg);
-    background-repeat: repeat;
-    background-size: 100px;
-    pointer-events: none;
-  }
+  html.tint-storm { background: #0b0720; }
 }

@@ -83,6 +83,12 @@ function App() {
 
   // Portfolio page: the grass is a fixed layer behind the projects, while the links and text
   // live in a separate fixed layer in front of them so they're never covered by a card.
+  // while the opening storm plays, <html>'s own background goes dark too (iOS colors its top bar from it)
+  useEffect(() => {
+    document.documentElement.classList.toggle('tint-storm', titleHeld);
+    return () => document.documentElement.classList.remove('tint-storm');
+  }, [titleHeld]);
+
   const footerContent = (
     <>
       <div className="footer-grass" aria-hidden="true"></div>
@@ -123,11 +129,10 @@ function App() {
 
   {footerContent}
 
-  {/* solid strips on the very top and bottom edges of the screen, straight under <body>: iOS Safari colors its
-      top and bottom bars from these (see .top-tint / .bar-tint in App.css) */}
+  {/* a solid strip on the very bottom edge of the screen, straight under <body>: iOS Safari colors its
+      the bottom bar from it (see .bar-tint in App.css) */}
   {createPortal(
     <>
-      <div className={`top-tint${titleHeld ? ' tint--storm' : ''}`} aria-hidden="true"></div>
       <div className={`bar-tint${titleHeld ? ' tint--storm' : ''}`} aria-hidden="true"></div>
     </>,
     document.body
