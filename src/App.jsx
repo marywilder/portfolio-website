@@ -3,6 +3,7 @@ import {Route, Routes, useLocation } from 'react-router-dom'
 
 import './App.css'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { createPortal } from 'react-dom'
 import { copyText, EMAIL_ADDRESS } from './utils/copyText'
 import About from './components/About'
 import Navbar from './components/Navbar'
@@ -92,8 +93,6 @@ function App() {
   return (
   <div className={`app app--pinned-footer${footerEnd ? ' app--footer-end' : ''}${introActive ? ' app--intro' : ''}${titleHeld ? ' app--hold-title' : ''}`}>
     <Intro key={introRun} />
-    <div className="bar-tint" aria-hidden="true"></div>
-    <div className="top-tint" aria-hidden="true"></div>
     <Navbar />
    <div className="pink-gradient"></div>
       <div className="blue-gradient"></div>
@@ -123,6 +122,16 @@ function App() {
 </Routes>
 
   {footerContent}
+
+  {/* solid strips on the very top and bottom edges of the screen, straight under <body>: iOS Safari colors its
+      top and bottom bars from these (see .top-tint / .bar-tint in App.css) */}
+  {createPortal(
+    <>
+      <div className="top-tint" aria-hidden="true"></div>
+      <div className="bar-tint" aria-hidden="true"></div>
+    </>,
+    document.body
+  )}
 
   </div>
   )
