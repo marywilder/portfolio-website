@@ -127,8 +127,8 @@ function App() {
       top and bottom bars from these (see .top-tint / .bar-tint in App.css) */}
   {createPortal(
     <>
-      <div className="top-tint" aria-hidden="true"></div>
-      <div className="bar-tint" aria-hidden="true"></div>
+      <div className={`top-tint${titleHeld ? ' tint--storm' : ''}`} aria-hidden="true"></div>
+      <div className={`bar-tint${titleHeld ? ' tint--storm' : ''}`} aria-hidden="true"></div>
     </>,
     document.body
   )}

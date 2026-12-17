@@ -5369,22 +5369,27 @@ html.intro-lock body { overflow: hidden; }
   .about-page .hobby-heading { padding-left: 6rem; padding-right: 6rem; }
 }
 
-/* phones: a solid dark-green band along the bottom of the screen, sitting exactly where the grass already is
-   (so it can't be seen), so the browser's bottom address bar picks up green on every page. Off during the storm. */
+/* phones: iOS Safari colors its top and bottom bars from a solid, full-width, fixed strip touching that edge of the
+   screen (the highest z-index wins). Each strip is 12px tall with 8px of it past the screen edge, so only a sliver
+   shows. The strips' elements live directly under <body> (see App.jsx). */
+.top-tint,
 .bar-tint { display: none; }
 @media (max-width: 770px) {
+  .top-tint,
   .bar-tint {
     display: block;
     position: fixed;
     left: 0;
-    bottom: 0;
     width: 100%;
-    height: 1.4rem;
-    background-color: #0e5800; /* the grass's own dark green */
+    height: 12px;
     pointer-events: none;
-    z-index: 0;
+    z-index: 9000;
   }
-  .app--intro .bar-tint { display: none; }
+  .top-tint { top: -8px; background-color: #b0d9ff; }
+  .bar-tint { bottom: -8px; background-color: #0e5800; } /* the grass's own dark green */
+  /* while the opening storm plays, both bars follow its dark navy-purple */
+  .top-tint.tint--storm,
+  .bar-tint.tint--storm { background-color: #0b0720; }
 }
 
 /* phones: the browser's bottom address bar shows whatever lies past the bottom of the page behind it, which was
