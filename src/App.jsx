@@ -85,9 +85,9 @@ function App() {
   // live in a separate fixed layer in front of them so they're never covered by a card.
   // while the opening storm plays, <html>'s own background goes dark too (iOS colors its top bar from it)
   useEffect(() => {
-    document.documentElement.classList.toggle('tint-storm', titleHeld);
+    document.documentElement.classList.toggle('tint-storm', introActive);
     return () => document.documentElement.classList.remove('tint-storm');
-  }, [titleHeld]);
+  }, [introActive]);
 
   const footerContent = (
     <>
@@ -133,7 +133,7 @@ function App() {
       the bottom bar from it (see .bar-tint in App.css) */}
   {createPortal(
     <>
-      <div className={`bar-tint${titleHeld ? ' tint--storm' : ''}`} aria-hidden="true"></div>
+      <div className={`bar-tint${introActive ? ' tint--storm' : ''}`} aria-hidden="true"></div>
     </>,
     document.body
   )}
