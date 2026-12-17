@@ -5403,3 +5403,23 @@ html.intro-lock body { overflow: hidden; }
     pointer-events: none;
   }
 }
+
+/* phones: the page background is now green (for the bottom bar), so a solid strip of the sky along the very top
+   edge tells the browser's top bar to stay light blue. Same color and grain as the sky behind it. */
+.top-tint { display: none; }
+@media (max-width: 770px) {
+  .top-tint {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5rem;
+    background: #b0d9ff url(./assets/noise.svg);
+    background-repeat: repeat;
+    background-size: 100px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .app--intro .top-tint { display: none; }
+}
