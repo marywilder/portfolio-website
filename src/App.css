@@ -5407,3 +5407,22 @@ html.intro-lock body { overflow: hidden; }
     pointer-events: none;
   }
 }
+
+/* phones: iOS 26 Safari tints its top bar from a solid, full-width, fixed element touching the top edge (the one
+   with the highest z-index wins); with nothing there it uses the page background, which is green here (for the
+   bottom bar). So: a solid sky-blue strip, 12px tall with 8px of it above the screen edge so only a sliver shows. */
+.top-tint { display: none; }
+@media (max-width: 770px) {
+  .top-tint {
+    display: block;
+    position: fixed;
+    top: -8px;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background-color: #b0d9ff;
+    pointer-events: none;
+    z-index: 9000;
+  }
+  .app--intro .top-tint { display: none; }
+}
