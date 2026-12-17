@@ -5377,13 +5377,14 @@ html.intro-lock body { overflow: hidden; }
     display: block;
     position: fixed;
     left: 0;
-    bottom: -8px;
+    bottom: 0;
     width: 100%;
-    height: 12px;
+    height: 1.4rem;
     background-color: #0e5800; /* the grass's own dark green */
     pointer-events: none;
-    z-index: 9000;
+    z-index: 0;
   }
+  .app--intro .bar-tint { display: none; }
 }
 
 /* phones: the browser's bottom address bar shows whatever lies past the bottom of the page behind it, which was
@@ -5404,23 +5405,5 @@ html.intro-lock body { overflow: hidden; }
     background-repeat: repeat;
     background-size: 100px;
     pointer-events: none;
-  }
-}
-
-/* phones: iOS 26 Safari tints its top bar from a solid, full-width, fixed element touching the top edge (the one
-   with the highest z-index wins); with nothing there it uses the page background, which is green here (for the
-   bottom bar). So: a solid sky-blue strip, 12px tall with 8px of it above the screen edge so only a sliver shows. */
-.top-tint { display: none; }
-@media (max-width: 770px) {
-  .top-tint {
-    display: block;
-    position: fixed;
-    top: -8px;
-    left: 0;
-    width: 100%;
-    height: 12px;
-    background-color: #b0d9ff;
-    pointer-events: none;
-    z-index: 9000;
   }
 }
