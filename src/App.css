@@ -5386,3 +5386,20 @@ html.intro-lock body { overflow: hidden; }
   }
   .app--intro .bar-tint { display: none; }
 }
+
+/* phones: the browser's bottom address bar shows whatever lies past the bottom of the page behind it, which was
+   the sky. So the page's own background is the grass's dark green, and the sky (same color + grain) is drawn on
+   a fixed layer over it that fills the screen. Visually nothing changes; the area under the bar is green. */
+@media (max-width: 770px) {
+  html { background: #0e5800; }
+  html::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #b0d9ff url(./assets/noise.svg);
+    background-repeat: repeat;
+    background-size: 100px;
+    pointer-events: none;
+  }
+}
