@@ -41,7 +41,7 @@ function Lettering({ data, className, start }) {
   return (
     <svg className={`about-badge__lettering ${className}`} viewBox={`0 0 ${data.w} ${data.h}`} aria-hidden="true">
       {data.paths.map((d, i) => (
-        <path key={i} d={d} fill="#2D1F16" className="about-badge__letter" style={{ '--d': `${start + i * 75}ms` }} />
+        <path key={i} d={d} fill="#2D1F16" className="about-badge__letter" style={{ '--d': `${start + i * 55}ms` }} />
       ))}
     </svg>
   );
@@ -77,11 +77,11 @@ export default function About() {
          <div className="about-hero">
           <div className="about-badge" role="img" aria-label="Mary's headshot, framed by flowers and the words: Hello! I'm Mary">
             <span className="about-badge__pic" style={{ '--photo': `url(${profilePic})` }} />
-            <Lettering data={HELLO} className="about-badge__hello" start={350} />
-            <img className="about-badge__flower about-badge__flower--blue" src={blueFlower} alt="" draggable="false" style={{ '--d': '900ms' }} />
-            <img className="about-badge__flower about-badge__flower--pink" src={pinkFlower} alt="" draggable="false" style={{ '--d': '1100ms' }} />
-            <img className="about-badge__flower about-badge__flower--yellow" src={yellowFlower} alt="" draggable="false" style={{ '--d': '1300ms' }} />
-            <Lettering data={IM_MARY} className="about-badge__mary" start={1450} />
+            <Lettering data={HELLO} className="about-badge__hello" start={200} />
+            <img className="about-badge__flower about-badge__flower--blue" src={blueFlower} alt="" draggable="false" style={{ '--d': '500ms' }} />
+            <img className="about-badge__flower about-badge__flower--pink" src={pinkFlower} alt="" draggable="false" style={{ '--d': '620ms' }} />
+            <img className="about-badge__flower about-badge__flower--yellow" src={yellowFlower} alt="" draggable="false" style={{ '--d': '740ms' }} />
+            <Lettering data={IM_MARY} className="about-badge__mary" start={700} />
           </div>
           <p className="about-hero__text">
             {INTRO.map((w, i) => {
@@ -90,7 +90,7 @@ export default function About() {
               return (
                 <Fragment key={i}>
                   {i > 0 && word !== '.' && ' '}
-                  <span className={cls} style={{ '--d': `${2300 + i * 55}ms` }}>{word}</span>
+                  <span className={cls} style={{ '--d': `${1250 + i * 35}ms` }}>{word}</span>
                 </Fragment>
               );
             })}

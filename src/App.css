@@ -5462,7 +5462,7 @@ html.intro-lock body { overflow: hidden; }
 .about-bio strong { font-weight: 700; }
 .about-bio .bio-blue { color: var(--dark-blue); font-weight: 500; }
 .about-bio .bio-pink { color: var(--dark-pink); font-weight: 600; }
-.about-bio .bio-green { color: var(--dark-green); font-style: italic; font-weight: 500; }
+.about-bio .bio-green { color: #1d6a10; /* a deep green from the grass */  font-style: italic; font-weight: 500; }
 .about-page .about-bio .bio-location {
   display: block;
   font-family: 'Cherry Bomb One', sans-serif;
@@ -5489,22 +5489,22 @@ html.intro-lock body { overflow: hidden; }
 }
 
 /* ---- load-in: photo, then "Hello!" letter by letter, the flowers one by one, "I'm Mary" letter by letter, then the sentence word by word ---- */
-.about-badge__pic { opacity: 0; animation: badge-pic-in 700ms ease forwards; }
+.about-badge__pic { opacity: 0; animation: badge-pic-in 500ms ease forwards; }
 .about-badge__letter {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: badge-letter-in 550ms cubic-bezier(.34, 1.56, .64, 1) var(--d) forwards;
+  animation: badge-letter-in 450ms cubic-bezier(.34, 1.56, .64, 1) var(--d) forwards;
 }
 .about-badge__flower {
   opacity: 0;
   animation:
-    badge-flower-pop 700ms cubic-bezier(.34, 1.7, .64, 1) var(--d) forwards,
-    badge-flower-sway 4.6s ease-in-out calc(var(--d) + 800ms) infinite;
+    badge-flower-pop 550ms cubic-bezier(.34, 1.7, .64, 1) var(--d) forwards,
+    badge-flower-sway 4.6s ease-in-out calc(var(--d) + 600ms) infinite;
 }
-.about-badge__flower--pink { animation-duration: 700ms, 5.4s; }
-.about-badge__flower--yellow { animation-duration: 700ms, 4.1s; }
-.about-hero__word { display: inline-block; opacity: 0; animation: about-word-in 650ms cubic-bezier(.34, 1.4, .64, 1) var(--d) forwards; }
+.about-badge__flower--pink { animation-duration: 550ms, 5.4s; }
+.about-badge__flower--yellow { animation-duration: 550ms, 4.1s; }
+.about-hero__word { display: inline-block; opacity: 0; animation: about-word-in 500ms cubic-bezier(.34, 1.4, .64, 1) var(--d) forwards; }
 @keyframes badge-pic-in { from { opacity: 0; scale: 0.9; } to { opacity: 1; scale: 1; } }
 @keyframes badge-letter-in { from { opacity: 0; transform: translateY(14px) scale(0.6); } to { opacity: 1; transform: none; } }
 @keyframes badge-flower-pop { from { opacity: 0; scale: 0; rotate: -50deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
@@ -5518,7 +5518,7 @@ html.intro-lock body { overflow: hidden; }
 .about-page .about-side > .about-experience,
 .about-page .about-side > .resume-row {
   animation: about-in 750ms cubic-bezier(.34, 1.4, .64, 1) backwards;
-  animation-delay: calc(2500ms + var(--n, 0) * 110ms);
+  animation-delay: calc(1500ms + var(--n, 0) * 70ms);
 }
 .about-page .hobby-heading { --n: 0; }
 .about-page div.hobby-carousel { --n: 1; }
@@ -5563,7 +5563,7 @@ html.intro-lock body { overflow: hidden; }
   background: rgba(255, 255, 255, 0.35);
   border: 1.5px solid rgba(255, 255, 255, 0.45);
   border-radius: 2rem;
-  animation: about-in 750ms cubic-bezier(.34, 1.4, .64, 1) 2200ms backwards;
+  animation: about-in 650ms cubic-bezier(.34, 1.4, .64, 1) 1150ms backwards;
 }
 @media (max-width: 1023px) {
   .about-page .about-hero__text { width: 100%; }
